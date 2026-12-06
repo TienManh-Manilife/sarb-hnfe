@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7e5cb" />
+    <title>Demo dự báo doanh số | Store Sales Research</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div id="progress"></div>
+    <aside id="sidebar">
+      <a class="brand" href="/"
+        ><div class="logo">S<span>↗</span></div>
+        <div><b>STORE SALES</b><small>FORECASTING LAB</small></div></a
+      >
+      <div class="course">
+        INT3405 • HỌC MÁY<br /><span>Báo cáo nghiên cứu</span>
+      </div>
+      <nav>
+        <a href="/" class=""
+          ><span class="navnum">01</span
+          ><span><b>Tổng quan</b><small>Bài toán & mục tiêu</small></span></a
+        ><a href="/preprocess" class=""
+          ><span class="navnum">02</span
+          ><span><b>Tiền xử lý</b><small>EDA & dữ liệu đầu vào</small></span></a
+        ><a href="/nondl" class=""
+          ><span class="navnum">03</span
+          ><span
+            ><b>Non-DL</b><small>Adaptive residual boosting</small></span
+          ></a
+        ><a href="/dl" class=""
+          ><span class="navnum">04</span
+          ><span
+            ><b>Deep Learning</b><small>Patch Transformer ensemble</small></span
+          ></a
+        ><a href="/analysis" class=""
+          ><span class="navnum">05</span
+          ><span
+            ><b>Phân tích & XAI</b><small>Đánh giá & giải thích</small></span
+          ></a
+        ><a href="/demo" class="active"
+          ><span class="navnum">06</span
+          ><span><b>Demo dự báo</b><small>Forecast explorer</small></span></a
+        >
+      </nav>
+      <div class="sidefoot">
+        <span class="dot"></span> Research dashboard<br /><small
+          >Corporación Favorita · Ecuador</small
+        >
+      </div>
+    </aside>
+    <main>
+      <div class="top">
+        <button class="menu" id="menu" aria-label="Mở điều hướng">☰</button
+        ><span>RESEARCH REPORT / 06</span
+        ><button class="smallbtn" id="print" type="button">In báo cáo</button>
+      </div>
+      <header class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">
+            INTERACTIVE FORECAST EXPLORER <span>✦</span> CHƯƠNG 06 / 06
+          </div>
+          <h1>Demo dự báo doanh số</h1>
+          <p>
+            Khám phá forecast theo từng chuỗi, đối chiếu hai phương pháp và xuất
+            kết quả phục vụ báo cáo.
+          </p>
+          <div class="hero-meta">
+            <span>54 cửa hàng</span><span>33 nhóm sản phẩm</span
+            ><span>16 ngày dự báo</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb o1"></div>
+          <div class="orb o2"></div>
+          <svg viewBox="0 0 240 160">
+            <path
+              d="M10 130 H230 M10 95 H230 M10 60 H230 M10 25 H230"
+              stroke="white"
+              opacity=".45"
+              fill="none"
+            />
+            <path
+              d="M10 130 L35 107 60 119 85 68 110 84 135 46 160 68 185 29 210 42 230 12 L230 145 L10 145Z"
+              fill="#fff"
+              opacity=".18"
+            />
+            <path
+              d="M10 130 L35 107 60 119 85 68 110 84 135 46 160 68 185 29 210 42 230 12"
+              stroke="white"
+              stroke-width="4"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </header>
+      <div class="toc">
+        <span>NỘI DUNG</span><a href="#01-input">Chọn dữ liệu</a
+        ><a href="#02-forecast">Dự báo</a><a href="#03-analysis">Phân tích</a
+        ><a href="#04-hf">Hugging Face</a>
+      </div>
+      <div class="body-content">
+        <div class="note warn">
+          Chế độ ban đầu là mô phỏng giao diện, không chạy mô hình thật. Nạp
+          test.csv và submission.csv của mô hình để chuyển sang phân tích dự báo
+          thật. Không có nhãn test công khai; không tính RMSLE test từ dự báo.
+        </div>
+        <section id="01-input" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">01</span>
+            <div>
+              <h2>Forecast explorer</h2>
+              <p>Chọn store, family và mô hình; hiển thị 16 ngày</p>
+            </div>
+          </div>
+          <div class="input-panel">
+            <div class="two">
+              <div>
+                <label for="test-file"
+                  >Test CSV (id,date,store_nbr,family,onpromotion)</label
+                ><input id="test-file" type="file" accept=".csv" />
+              </div>
+              <div>
+                <label for="non-file">Submission Non-DL (id,sales)</label
+                ><input id="non-file" type="file" accept=".csv" />
+              </div>
+              <div>
+                <label for="dl-file">Submission DL (id,sales)</label
+                ><input id="dl-file" type="file" accept=".csv" />
+              </div>
+              <div>
+                <label for="history-file">Train CSV tùy chọn (lịch sử)</label
+                ><input id="history-file" type="file" accept=".csv" />
+              </div>
+            </div>
+            <p id="demo-status" class="note">
+              Chế độ minh họa. Không có submission thật được nạp.
+            </p>
+          </div>
+          <div class="three">
+            <div>
+              <label for="store">Cửa hàng</label
+              ><select id="store"></select>
+            </div>
+            <div>
+              <label for="family">Nhóm sản phẩm</label
+              ><select id="family"></select>
+            </div>
+            <div>
+              <label for="model">Phương pháp</label
+              ><select id="model">
+                <option value="dl">Patch Transformer ensemble</option>
+                <option value="non">Adaptive Residual LightGBM</option>
+                <option value="both">So sánh hai phương pháp</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" id="run">Phân tích dự báo →</button
+            ><button class="btn ghost" id="reset-demo">Về minh họa</button>
+          </div>
+        </section>
+        <section id="02-forecast" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <div>
+              <h2>Kết quả dự báo và đồ thị</h2>
+              <p>Dự báo 16/08–31/08/2017, theo lựa chọn</p>
+            </div>
+          </div>
+          <div id="demo-metrics"></div>
+          <div class="chart-card">
+            <h3>Doanh số dự báo theo ngày</h3>
+            <div
+              class="chart"
+              id="forecast"
+              role="img"
+              aria-label="Doanh số dự báo theo ngày"
+            ></div>
+            <p class="caption">
+              Nếu nạp lịch sử, hiển thị 14 ngày cuối của series; dự báo và lịch
+              sử không phải nhãn test.
+            </p>
+          </div>
+          <div class="chart-card">
+            <h3>Số mặt hàng promotion</h3>
+            <div
+              class="chart"
+              id="promo-forecast"
+              role="img"
+              aria-label="Số mặt hàng promotion"
+            ></div>
+            <p class="caption">
+              Chỉ hiển thị từ test CSV thật nếu có; mô phỏng ghi nhãn riêng.
+            </p>
+          </div>
+          <div id="demo-summary" class="note"></div>
+          <div class="actions">
+            <button class="btn ghost" id="export">Tải CSV đang xem</button>
+          </div>
+          <div id="demo-table"></div>
+        </section>
+        <section id="03-analysis" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <div>
+              <h2>Phân tích dự báo</h2>
+              <p>
+                Đọc tổng, trung bình, peak, biến động và bất đồng giữa mô hình
+              </p>
+            </div>
+          </div>
+          <p>
+            Tổng 16 ngày hữu ích để mô tả mức nhu cầu kỳ dự báo; mean, min/max,
+            CV và peak date phản ánh độ biến động. Nếu có hai submission thật,
+            so sánh mean absolute disagreement giữa hai mô hình, không gọi đó là
+            sai số thực tế. Promotion và sales có thể cùng tăng nhưng không
+            chứng minh quan hệ nhân quả. Khoảng min/max không phải khoảng tin
+            cậy dự báo.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Chỉ số</th>
+                  <th>Diễn giải</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Total / daily average</td>
+                  <td>Quy mô nhu cầu dự kiến</td>
+                </tr>
+                <tr>
+                  <td>Peak date</td>
+                  <td>Ngày có giá trị dự báo lớn nhất</td>
+                </tr>
+                <tr>
+                  <td>CV</td>
+                  <td>Độ lệch chuẩn / mean nếu mean dương</td>
+                </tr>
+                <tr>
+                  <td>Model disagreement</td>
+                  <td>Mean |DL − Non-DL| trên cùng ngày</td>
+                </tr>
+                <tr>
+                  <td>Historical context</td>
+                  <td>
+                    So sánh với trung bình 14 ngày đã quan sát, không phải
+                    validation
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="04-hf" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">04</span>
+            <div>
+              <h2>Triển khai trên Hugging Face</h2>
+              <p>Liên kết Space chạy mô hình thật khi được cấu hình</p>
+            </div>
+          </div>
+          <p>
+            Repository mô hình và Space demo là hai loại tài nguyên khác nhau.
+            Chưa xác minh được namespace/URL Space trong tài liệu hiện có, nên
+            web không tạo link giả. Điền URL Space chính thức dưới đây hoặc đặt
+            <code>HF_SPACE_URL</code> khi chạy FastAPI.
+          </p>
+          <div class="input-panel">
+            <label for="hf-url">Hugging Face Space URL</label
+            ><input
+              id="hf-url"
+              type="url"
+              placeholder="https://huggingface.co/spaces/owner/space"
+            />
+            <div class="actions">
+              <button id="hf-save" class="btn">Lưu link trên trình duyệt</button
+              ><a
+                id="hf-open"
+                class="btn ghost"
+                href="https://huggingface.co/spaces"
+                target="_blank"
+                rel="noopener"
+                >Hugging Face Spaces ↗</a
+              >
+            </div>
+            <p id="hf-status" class="caption">
+              Chưa có URL Space chính thức. Link hiện mở danh mục Spaces.
+            </p>
+          </div>
+          <a
+            href="https://huggingface.co/models?search=store-sales"
+            target="_blank"
+            rel="noopener"
+            >Tìm repository Store Sales trên Hugging Face ↗</a
+          >
+          <p>
+            Để tích hợp inference online, cần API contract, checkpoint và quy
+            trình feature engineering tương thích. Web này chỉ hiển thị kết quả
+            đã xuất và không giả lập lời gọi model như inference thật.
+          </p>
+        </section>
+      </div>
+      <div class="page-nav">
+        <a class="btn ghost" href="/analysis">← Phân tích & XAI</a
+        ><a class="btn" href="/">Về tổng quan ↑</a>
+      </div>
+      <footer>
+        STORE SALES · INT3405 ·
+        <a
+          href="https://www.kaggle.com/competitions/store-sales-time-series-forecasting"
+          target="_blank"
+          rel="noopener"
+          >Kaggle dataset ↗</a
+        ><span>Phân biệt dữ liệu tham chiếu / minh họa / dữ liệu nạp.</span>
+      </footer>
+    </main>
+    <script type="application/json" id="page-config">
+      { "page": "demo" }
+    </script>
+  </body>
+</html>

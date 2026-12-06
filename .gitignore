@@ -1,9 +1,12 @@
 venv/
 .venv/
 
+*pycache*/
+
 datasets/
 output/
 topics/
 submissions/
 ml.zip
 reports/
+task.txt

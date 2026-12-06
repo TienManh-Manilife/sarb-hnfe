@@ -179,30 +179,9 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 - Xây dựng cấu trúc dữ liệu đa chuỗi (Time-series Panel).
 - Kiểm tra chất lượng dữ liệu sau tiền xử lý.
 
-## Xây dựng đặc trưng (Feature Engineering)
+## Xây dựng đặc trưng (Phần này thì không được thêm, chỉ được xem xem trong từng cái có những đặc trưng nào và list ra đây)
 
-- Đặc trưng thời gian (Calendar Features).
-- Đặc trưng độ trễ (Lag Features).
-- Đặc trưng thống kê trượt (Rolling Statistics).
-- Đặc trưng xu hướng và tốc độ tăng trưởng.
-- Đặc trưng mùa vụ (Seasonal Features).
-- Đặc trưng tuần hoàn Fourier.
-- Đặc trưng khuyến mãi.
-- Đặc trưng ngày lễ và sự kiện.
-- Đặc trưng cửa hàng và nhóm sản phẩm.
-- Đặc trưng tổng hợp phân cấp (Hierarchical Features).
-- Đặc trưng biểu diễn mức độ thiếu dữ liệu.
-- Phân nhóm đặc trưng theo khả năng quan sát.
-
-## Biểu diễn dữ liệu đầu vào mô hình
-
-- Xây dựng cửa sổ lịch sử (Historical Window).
-- Xây dựng cửa sổ dự báo 16 ngày.
-- Biểu diễn dữ liệu dạng bảng cho Non-DL.
-- Biểu diễn dữ liệu dạng tensor cho DL.
-- Xây dựng nhãn huấn luyện.
-- Chuẩn hóa đặc trưng theo tập huấn luyện.
-- Cấu trúc dữ liệu đầu vào và đầu ra sau cùng.
+## Biểu diễn dữ liệu đầu vào mô hình (Phần này thì đọc hoàn toàn trong notebook để báo cáo lại, không thêm)
 
 ## Thiết kế quy trình kiểm thử
 

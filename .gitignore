@@ -1,6 +1,8 @@
 venv/
 .venv/
 
+*pycache*/
+
 datasets/
 output/
 topics/

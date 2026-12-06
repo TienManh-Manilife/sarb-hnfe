@@ -44,7 +44,7 @@ _giải quyết bài toán dự báo doanh số bán hàng trên dữ liệu chu
 - [Nội dung nghiên cứu](#-nội-dung-nghiên-cứu)
 - [Cuộc thi](#-cuộc-thi)
 - [Phần 1. Phân tích, tiền xử lý dữ liệu và quy trình kiểm thử](#1-phân-tích-tiền-xử-lý-dữ-liệu-và-quy-trình-kiểm-thử)
-- [Phần 2. Giải pháp Non-Deep Learning](#2-giải-pháp-non---deep-learning)
+- [Phần 2. Giải pháp Non - Deep Learning](#2-giải-pháp-non---deep-learning)
 - [Phần 3. Giải pháp Deep Learning](#3-giải-pháp-deep-learning)
 - [Phần 4. Phân tích kết quả thực nghiệm và giải thích mô hình (XAI)](#4-phân-tích-kết-quả-thực-nghiệm-và-giải-thích-mô-hình-xai)
 
@@ -108,7 +108,6 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 
 - Mối quan hệ giữa các bảng dữ liệu (Sơ đồ ERD)
 - Thống kê kích thước, số lượng bản ghi và kiểu dữ liệu.
-- Phạm vi thời gian của từng tập dữ liệu.
 
 ## Phân tích chất lượng dữ liệu
 
@@ -165,7 +164,7 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 - Ảnh hưởng của ngày làm bù, ngày nghỉ và sự kiện đặc biệt.
 - Phân tích tương quan giữa các thuộc tính.
 
-## Tiền xử lý dữ liệu (Data Preprocessing)
+## Tiền xử lý dữ liệu
 
 - Chuẩn hóa định dạng và kiểu dữ liệu.
 - Kiểm tra và xử lý bản ghi trùng lặp.
@@ -234,32 +233,23 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 ## Tổng kết quy trình xử lý dữ liệu
 
 - Sơ đồ Pipeline tiền xử lý tổng thể.
-- Bảng so sánh dữ liệu trước và sau tiền xử lý.
-- Những phát hiện quan trọng từ EDA.
-- Cơ sở lựa chọn và thiết kế mô hình Non-DL, DL.
 
 # 2. Giải pháp Non - Deep learning
 
 ## Ý tưởng phương pháp đề xuất
 
-- Động cơ xây dựng phương pháp SARB
-- Ý tưởng kết hợp học trực tiếp và học phần dư
-- Khai thác mức doanh số cơ sở theo mùa vụ
-- Chia sẻ tri thức giữa các chuỗi thời gian
-- Chuyên biệt hóa mô hình theo nhóm sản phẩm
-- Kết hợp thích nghi các mô hình dự báo
-- Những điểm mới trong thiết kế phương pháp
+- Ý tưởng ngắn gọn
 
 ## Kiến trúc tổng thể
 
 - Sơ đồ kiến trúc SARB
-- Luồng thông tin qua các thành phần
-- Mối liên hệ giữa các nhánh dự báo
-- Công thức toán học tổng thể của phương pháp
 
 ## Kiến trúc chi tiết
 
-### Seasonal Baseline Module
+- Bên dưới là gợi ý
+- Kiến trúc chi tiết, chỉ cần nêu các thành phần trong kiến trúc đó.
+
+<!-- ### Seasonal Baseline Module
 
 - Ý tưởng và nguyên lý hoạt động
 - Xác định mức doanh số cơ sở
@@ -324,7 +314,9 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 - Thuật toán huấn luyện các mô hình thành phần
 - Thuật toán kết hợp thích nghi
 - Thuật toán suy luận
-- Pseudocode tổng thể của SARB
+- Pseudocode tổng thể của SARB -->
+
+## Sơ lược kết quả
 
 # 3. Giải pháp Deep learning
 
@@ -447,6 +439,8 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 - Thuật toán kết hợp các mô hình thành phần
 - Thuật toán suy luận
 - Pseudocode tổng thể của phương pháp
+
+## Sơ lược kết quả
 
 # 4. Phân tích kết quả thực nghiệm và giải thích mô hình (XAI)
 

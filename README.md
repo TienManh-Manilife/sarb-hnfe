@@ -126,7 +126,7 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 
 - Phân phối doanh số.
 - Giá trị trung bình, trung vị, phương sai.
-- Phân vị P25, P50, P75, P95, P99.
+- Phân vị P25, P50, P75, P95.
 - Độ lệch phân phối.
 
 #### Phân tích doanh số theo thời gian
@@ -136,8 +136,6 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 - Tính mùa vụ theo tuần.
 - Tính mùa vụ theo năm.
 - Phân rã chuỗi thời gian bằng STL.
-- Phân tích tự tương quan ACF.
-- Xác định các độ trễ thời gian tiềm năng.
 
 #### Phân tích doanh số theo cửa hàng
 
@@ -145,7 +143,6 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 - So sánh theo thành phố và khu vực.
 - So sánh theo loại cửa hàng.
 - So sánh theo cụm cửa hàng (Cluster).
-- Sự khác biệt về quy mô và hành vi bán hàng.
 
 #### Phân tích doanh số theo nhóm sản phẩm
 
@@ -182,53 +179,22 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 - Xây dựng cấu trúc dữ liệu đa chuỗi (Time-series Panel).
 - Kiểm tra chất lượng dữ liệu sau tiền xử lý.
 
-## Xây dựng đặc trưng (Feature Engineering)
+## Xây dựng đặc trưng (Phần này thì không được thêm, chỉ được xem xem trong từng cái có những đặc trưng nào và list ra đây)
 
-- Đặc trưng thời gian (Calendar Features).
-- Đặc trưng độ trễ (Lag Features).
-- Đặc trưng thống kê trượt (Rolling Statistics).
-- Đặc trưng xu hướng và tốc độ tăng trưởng.
-- Đặc trưng mùa vụ (Seasonal Features).
-- Đặc trưng tuần hoàn Fourier.
-- Đặc trưng khuyến mãi.
-- Đặc trưng ngày lễ và sự kiện.
-- Đặc trưng cửa hàng và nhóm sản phẩm.
-- Đặc trưng tổng hợp phân cấp (Hierarchical Features).
-- Đặc trưng biểu diễn mức độ thiếu dữ liệu.
-- Phân nhóm đặc trưng theo khả năng quan sát.
-
-## Biểu diễn dữ liệu đầu vào mô hình
-
-- Xây dựng cửa sổ lịch sử (Historical Window).
-- Xây dựng cửa sổ dự báo 16 ngày.
-- Biểu diễn dữ liệu dạng bảng cho Non-DL.
-- Biểu diễn dữ liệu dạng tensor cho DL.
-- Xây dựng nhãn huấn luyện.
-- Chuẩn hóa đặc trưng theo tập huấn luyện.
-- Cấu trúc dữ liệu đầu vào và đầu ra sau cùng.
+## Biểu diễn dữ liệu đầu vào mô hình (Phần này thì đọc hoàn toàn trong notebook để báo cáo lại, không thêm)
 
 ## Thiết kế quy trình kiểm thử
 
-- Hạn chế của Random Train–Test Split đối với chuỗi thời gian.
-- Chiến lược phân chia dữ liệu theo thời gian.
-- Rolling-origin Cross-validation.
-- Thiết kế các cửa sổ Backtesting.
+- Chia train / validation / test như nào?
+- Kiểm soát rò rỉ dữ liệu
 - Quy trình lựa chọn siêu tham số trên Validation.
 - Quy trình lựa chọn trọng số Ensemble.
 - Kiểm định trên các cửa sổ ngoài quá trình tối ưu.
-- Kiểm soát Data Leakage.
 - Quy trình huấn luyện cuối cùng.
-- Quy trình dự báo và nộp kết quả lên Kaggle.
 
 ## Các độ đo đánh giá
 
-- Root Mean Squared Logarithmic Error (RMSLE) — độ đo chính thức.
-- Mean Absolute Error (MAE).
-- Root Mean Squared Error (RMSE).
-- Weighted Absolute Percentage Error (WAPE).
-- Forecast Bias.
-- Lý do lựa chọn RMSLE làm mục tiêu tối ưu chính.
-- Hạn chế và ý nghĩa của từng độ đo.
+- Xem xem từng notebook xem có phương pháp gì?
 
 ## Tổng kết quy trình xử lý dữ liệu
 
@@ -322,27 +288,15 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 
 ## Ý tưởng phương pháp đề xuất
 
-- Động cơ xây dựng Promotion-aware Patch Transformer
-- Học biểu diễn tự động từ chuỗi thời gian
-- Học thông tin lịch sử bằng Patch-based Learning
-- Kết hợp ngữ cảnh gần và ngữ cảnh mùa vụ
-- Mô hình hóa phụ thuộc dài hạn bằng Attention
-- Tích hợp thông tin khuyến mãi vào quá trình dự báo
-- Dự báo đồng thời nhiều bước thời gian
-- Kết hợp nhiều mô hình Deep Learning
-- Những điểm mới trong thiết kế phương pháp
+- Ý tưởng ngắn gọn
 
 ## Kiến trúc tổng thể
 
-- Sơ đồ kiến trúc Promotion-aware Patch Transformer
-- Luồng thông tin qua các thành phần
-- Mối liên hệ giữa Encoder và Decoder
-- Sự thay đổi kích thước Tensor qua từng khối
-- Công thức toán học tổng thể của phương pháp
+- 1 Sơ đồ kiên trúc
 
 ## Kiến trúc chi tiết
 
-### Promotion Repair Module
+<!-- ### Promotion Repair Module
 
 - Ý tưởng và nguyên lý hoạt động
 - Cơ chế nhận diện khuyến mãi bất thường
@@ -438,7 +392,7 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 - Thuật toán hiệu chỉnh khuyến mãi
 - Thuật toán kết hợp các mô hình thành phần
 - Thuật toán suy luận
-- Pseudocode tổng thể của phương pháp
+- Pseudocode tổng thể của phương pháp -->
 
 ## Sơ lược kết quả
 

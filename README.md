@@ -101,15 +101,11 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 ## Xác định bài toán
 
 - Bài toán
-- Đặc điểm
-- Thách thức
-- Phát biểu toán học
-- Input, output
+- Input
+- Output
 
 ## Tổng quan dữ liệu trên Kaggle
 
-- Nguồn gốc, phạm vi
-- Các file dữ liệu: train.csv, test.csv, stores.csv, transactions.csv, oil.csv, holidays_events.csv, sample_submission.csv
 - Mối quan hệ giữa các bảng dữ liệu (Sơ đồ ERD)
 - Thống kê kích thước, số lượng bản ghi và kiểu dữ liệu.
 - Phạm vi thời gian của từng tập dữ liệu.
@@ -129,12 +125,10 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 
 #### Phân tích phân phối doanh số
 
-- Phân phối doanh số gốc.
+- Phân phối doanh số.
 - Giá trị trung bình, trung vị, phương sai.
 - Phân vị P25, P50, P75, P95, P99.
-- Độ lệch phân phối (Skewness).
-- Hiện tượng nhu cầu gián đoạn (Intermittent Demand).
-- So sánh phân phối trước và sau biến đổi Log1p.
+- Độ lệch phân phối.
 
 #### Phân tích doanh số theo thời gian
 
@@ -246,18 +240,6 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 
 # 2. Giải pháp Non - Deep learning
 
-## Cơ sở lý thuyết
-
-- Decision Tree
-- Gradient Boosting
-- LightGBM
-  - Histogram-based Learning
-  - Leaf-wise Tree Growth
-  - Gradient-based Optimization
-- Seasonal Baseline
-- Residual Learning
-- Ensemble Learning
-
 ## Ý tưởng phương pháp đề xuất
 
 - Động cơ xây dựng phương pháp SARB
@@ -345,21 +327,6 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 - Pseudocode tổng thể của SARB
 
 # 3. Giải pháp Deep learning
-
-## Cơ sở lý thuyết
-
-- Artificial Neural Network
-- Embedding
-- Positional Encoding
-- Attention Mechanism
-- Scaled Dot-Product Attention
-- Multi-Head Attention
-- Self-Attention
-- Cross-Attention
-- Transformer Encoder–Decoder
-- Patch-based Learning
-- Residual Connection
-- Layer Normalization
 
 ## Ý tưởng phương pháp đề xuất
 

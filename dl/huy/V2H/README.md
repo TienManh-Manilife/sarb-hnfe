@@ -94,5 +94,5 @@ Giống V1H, với tiền tố `dl_v2h_` và `submission_v2h_`. Danh sách (ngà
 | V1H, E* = 11 (3 seed) | 0.37615 | 0.36718 | 0.38845 | 0.38961 | 0.38035 | |
 | V2H | | | | | | |
 | Blend wfold | | | | | | |
-| Blend w = 0.50 | | | | | | |
-| Blend w = 0.35 | | | | | | |
+| Blend w = 0.50 | | | | | | 0.37414 |
+| Blend w = 0.35 | | | | | | 0.37483 |

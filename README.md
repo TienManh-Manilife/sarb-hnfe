@@ -115,7 +115,6 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 - Bản ghi trùng lặp
 - Giá trị không hợp lệ
 - Các ngày không có dữ liệu
-- Tính liên tục của chuỗi thời gian
 - Các giá trị doanh số bằng 0
 - Giá trị ngoại lai
 - Kiểm tra tính nhất quán giữa các tập dữ liệu

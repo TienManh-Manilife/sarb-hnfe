@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7e5cb" />
+    <title>Promotion-aware Patch Transformer | Store Sales Research</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div id="progress"></div>
+    <aside id="sidebar">
+      <a class="brand" href="/"
+        ><div class="logo">S<span>↗</span></div>
+        <div><b>STORE SALES</b><small>FORECASTING LAB</small></div></a
+      >
+      <div class="course">
+        INT3405 • HỌC MÁY<br /><span>Báo cáo nghiên cứu</span>
+      </div>
+      <nav>
+        <a href="/" class=""
+          ><span class="navnum">01</span
+          ><span><b>Tổng quan</b><small>Bài toán & mục tiêu</small></span></a
+        ><a href="/preprocess" class=""
+          ><span class="navnum">02</span
+          ><span><b>Tiền xử lý</b><small>EDA & dữ liệu đầu vào</small></span></a
+        ><a href="/nondl" class=""
+          ><span class="navnum">03</span
+          ><span
+            ><b>Non-DL</b><small>Adaptive residual boosting</small></span
+          ></a
+        ><a href="/dl" class="active"
+          ><span class="navnum">04</span
+          ><span
+            ><b>Deep Learning</b><small>Patch Transformer ensemble</small></span
+          ></a
+        ><a href="/analysis" class=""
+          ><span class="navnum">05</span
+          ><span
+            ><b>Phân tích & XAI</b><small>Đánh giá & giải thích</small></span
+          ></a
+        >
+        <!-- <a href="/demo" class=""
+          ><span class="navnum">06</span
+          ><span><b>Demo dự báo</b><small>Forecast explorer</small></span></a
+        > -->
+      </nav>
+      <div class="sidefoot">
+        <span class="dot"></span> Research dashboard<br /><small
+          >Corporación Favorita · Ecuador</small
+        >
+      </div>
+    </aside>
+    <main>
+      <div class="top">
+        <button class="menu" id="menu" aria-label="Mở điều hướng">☰</button
+        ><span>RESEARCH REPORT / 04</span
+        ><button class="smallbtn" id="print" type="button">In báo cáo</button>
+      </div>
+      <header class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">DEEP LEARNING <span>✦</span> CHƯƠNG 04 / 06</div>
+          <h1>Promotion-aware Patch Transformer</h1>
+          <p>
+            Deep Learning với recent–seasonal attention, promotion repair và
+            stacked ensemble đa seed.
+          </p>
+          <div class="hero-meta">
+            <span>54 cửa hàng</span><span>33 nhóm sản phẩm</span
+            ><span>16 ngày dự báo</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb o1"></div>
+          <div class="orb o2"></div>
+          <svg viewBox="0 0 240 160">
+            <path
+              d="M10 130 H230 M10 95 H230 M10 60 H230 M10 25 H230"
+              stroke="white"
+              opacity=".45"
+              fill="none"
+            />
+            <path
+              d="M10 130 L35 107 60 119 85 68 110 84 135 46 160 68 185 29 210 42 230 12 L230 145 L10 145Z"
+              fill="#fff"
+              opacity=".18"
+            />
+            <path
+              d="M10 130 L35 107 60 119 85 68 110 84 135 46 160 68 185 29 210 42 230 12"
+              stroke="white"
+              stroke-width="4"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </header>
+      <div class="toc">
+        <span>NỘI DUNG</span><a href="#01-idea">Ý tưởng</a
+        ><a href="#02-promo">Promotion</a><a href="#03-arch">Kiến trúc</a
+        ><a href="#04-attention">Attention</a><a href="#05-train">Training</a
+        ><a href="#06-eval">Kết quả</a>
+      </div>
+      <div class="body-content">
+        <div class="metrics">
+          <article class="metric">
+            <span>Public RMSLE</span><strong>0,37389</strong
+            ><small>Stacked ensemble ghi nhận</small>
+          </article>
+          <article class="metric">
+            <span>OOF Family Blend</span><strong>0,37827</strong
+            ><small>Điểm validation ghi nhận</small>
+          </article>
+          <article class="metric">
+            <span>Token lịch sử</span><strong>25</strong
+            ><small>16 recent + 9 seasonal</small>
+          </article>
+          <article class="metric">
+            <span>Tham số</span><strong>742.605</strong
+            ><small>Kiến trúc Patch Transformer ghi nhận</small>
+          </article>
+        </div>
+        <section id="01-idea" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">01</span>
+            <div>
+              <h2>Ý tưởng Promotion-aware Patch Transformer</h2>
+              <p>
+                Học quan hệ dài hạn và ngắn hạn thay vì tự thiết kế toàn bộ
+                tương tác
+              </p>
+            </div>
+          </div>
+          <p>
+            Doanh số bị chi phối bởi nhu cầu gần đây, mùa vụ, kế hoạch promotion
+            và tính chất store/family. Patch Transformer biến các đoạn lịch sử
+            thành token để attention có thể tìm quan hệ giữa các vùng thời gian;
+            recent tokens mô tả trạng thái hiện tại, seasonal tokens cung cấp
+            đối chiếu cùng kỳ. Decoder nhận ngữ cảnh từng ngày dự báo và cho
+            phép mô hình phân biệt horizon.
+          </p>
+          <div class="note info">
+            Kiến trúc, số tham số, số token và điểm số ở trang này được ghi nhận
+            từ trao đổi dự án. Chưa có notebook/checkpoint chính xác của phương
+            pháp DL được chọn trong ZIP; sơ đồ mô tả ở cấp khối, không suy đoán
+            d_model, số head, patch length, kích thước embedding, optimizer hay
+            loss chính xác.
+          </div>
+        </section>
+        <section id="02-promo" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <div>
+              <h2>Tiền xử lý chuyên biệt cho promotion</h2>
+              <p>Giảm tác động của promotion bất thường lên dự báo</p>
+            </div>
+          </div>
+          <p>
+            Phương pháp có hai nhánh PF/PN liên quan đến xử lý promotion, cùng
+            promotion repair/uplift và anomaly guard. Mục tiêu là tránh để kế
+            hoạch promotion nhiễu gây dự báo quá lớn hoặc quá nhỏ. Không có code
+            gốc để xác nhận ý nghĩa đầy đủ của các ký hiệu PF/PN và ngưỡng
+            repair, nên không tự đặt tên hoặc ngưỡng.
+          </p>
+          <div class="flow">
+            <div class="node">
+              <b>Promotion input</b><span>Giá trị + mask</span>
+            </div>
+            <div class="node">
+              <b>Anomaly assessment</b><span>So sánh với lịch sử phù hợp</span>
+            </div>
+            <div class="node">
+              <b>Repair / uplift</b><span>Hiệu chỉnh tín hiệu khuyến mãi</span>
+            </div>
+            <div class="node">
+              <b>PF / PN branches</b><span>Tạo dự đoán đa dạng</span>
+            </div>
+            <div class="node">
+              <b>Guard</b><span>Kiểm soát blend khi bất thường</span>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Ví dụ promotion anomaly</h3>
+            <div
+              class="chart"
+              id="promo-sim"
+              role="img"
+              aria-label="Ví dụ promotion anomaly"
+            ></div>
+            <p class="caption">
+              Minh họa một tình huống promotion tăng đột ngột; không phải dữ
+              liệu hay thuật toán repair thật.
+            </p>
+          </div>
+          <p>
+            Promotion là số mặt hàng được khuyến mãi, không phải mức giảm giá.
+            Không dùng sales test để quyết định sửa promotion, và không dùng dự
+            đoán kết quả làm bằng chứng nhân quả.
+          </p>
+        </section>
+        <section id="03-arch" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <div>
+              <h2>Kiến trúc Patch Transformer encoder–decoder</h2>
+              <p>Trực quan 25 token lịch sử và 16 bước dự báo</p>
+            </div>
+          </div>
+          <div class="architecture">
+            <div class="arch-branches">
+              <div>
+                <b>Recent patches</b>
+                <div class="tokens" id="recent-tokens"></div>
+                <span>16 tokens</span>
+              </div>
+              <div>
+                <b>Seasonal patches</b>
+                <div class="tokens season" id="season-tokens"></div>
+                <span>9 tokens</span>
+              </div>
+              <div>
+                <b>Future context</b>
+                <div class="tokens future" id="future-tokens"></div>
+                <span>16 horizons</span>
+              </div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-root pale">
+              Token projection + temporal / series context (sơ đồ khái niệm)
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-branches">
+              <div>
+                <b>Encoder × 2</b
+                ><span>Self-attention trên recent + seasonal</span
+                ><em>Memory</em>
+              </div>
+              <div>
+                <b>Decoder × 2</b><span>Future context + encoder memory</span
+                ><em>Horizon representation</em>
+              </div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-root">
+              Forecast head · promotion-aware adjustment
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-root dark">16 dự báo / series → stacked blend</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Khối</th>
+                  <th>Mục tiêu</th>
+                  <th>Đầu ra khái niệm</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Historical patching</td>
+                  <td>Tóm tắt đoạn gần và mùa vụ</td>
+                  <td>25 token lịch sử</td>
+                </tr>
+                <tr>
+                  <td>Encoder</td>
+                  <td>Tương tác giữa recent và seasonal token</td>
+                  <td>Memory biểu diễn lịch sử</td>
+                </tr>
+                <tr>
+                  <td>Future context</td>
+                  <td>Lịch, promotion biết trước, horizon</td>
+                  <td>16 biểu diễn ngày đích</td>
+                </tr>
+                <tr>
+                  <td>Decoder</td>
+                  <td>Liên kết horizon với lịch sử</td>
+                  <td>16 vector dự báo</td>
+                </tr>
+                <tr>
+                  <td>Head + guard</td>
+                  <td>Tạo dự báo và kiểm soát promotion</td>
+                  <td>16 dự báo không âm sau hậu xử lý</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Sơ đồ thể hiện luồng thông tin, không phải sơ đồ tensor chính xác ở
+            cấp layer. Mỗi chuỗi có 16 output; toàn bộ test có 28.512 giá trị.
+            Không đồng nhất attention với lời giải thích nhân quả.
+          </p>
+        </section>
+        <section id="04-attention" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">04</span>
+            <div>
+              <h2>Attention và khả năng mô hình hóa mùa vụ</h2>
+              <p>Giải thích cơ chế Transformer bằng công thức</p>
+            </div>
+          </div>
+          <div class="equation">
+            Attention(Q,K,V) = softmax(QKᵀ / √d<sub>k</sub>) V
+          </div>
+          <p>
+            Query biểu diễn thông tin cần truy xuất, Key biểu diễn đặc trưng
+            dùng để đối sánh, Value chứa nội dung cần tổng hợp. Self-attention
+            cho phép các patch gần và seasonal tương tác; cross-attention cho
+            phép horizon nhìn vào memory. Multi-head có thể học nhiều kiểu liên
+            hệ đồng thời; đây là nguyên lý Transformer, không khẳng định số head
+            thực tế.
+          </p>
+          <div class="chart-card">
+            <h3>Attention map minh họa</h3>
+            <div id="attention-map" class="heatmap"></div>
+            <p class="caption">
+              Trọng số tổng hợp giả lập, mỗi hàng chuẩn hóa về 1. Không trích từ
+              checkpoint, không dùng làm XAI thực nghiệm.
+            </p>
+          </div>
+          <div class="equation">RMSLE = √[Σ(log(1+y) − log(1+ŷ))² / n]</div>
+          <p>
+            RMSLE là metric đánh giá. Với dự báo trên log scale, MSE log là mục
+            tiêu tương thích về toán học; loss huấn luyện chính xác của
+            checkpoint chưa xác minh.
+          </p>
+        </section>
+        <section id="05-train" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">05</span>
+            <div>
+              <h2>Training và ensemble đa seed</h2>
+              <p>Kết hợp dự đoán để giảm phương sai</p>
+            </div>
+          </div>
+          <div class="flow">
+            <div class="node">
+              <b>PF / PN</b><span>Hai nhánh promotion</span>
+            </div>
+            <div class="node">
+              <b>10 seeds / nhánh</b><span>Khởi tạo đa dạng</span>
+            </div>
+            <div class="node">
+              <b>EMA / snapshots</b><span>Ổn định checkpoint</span>
+            </div>
+            <div class="node">
+              <b>Stacked experts</b><span>Kết hợp dự đoán nhiều mô hình</span>
+            </div>
+            <div class="node">
+              <b>Blend + guard</b><span>Global / Family / Anchor</span>
+            </div>
+          </div>
+          <div class="equation">
+            θ<sub>EMA,t</sub> = βθ<sub>EMA,t−1</sub> + (1−β)θ<sub>t</sub>
+          </div>
+          <p>
+            EMA giúp làm mượt trọng số qua nhiều bước tối ưu; snapshot
+            averaging/ensemble kết hợp checkpoint hoặc dự đoán tùy cách triển
+            khai. Stacked ensemble gồm các expert đã được huấn luyện trước, kết
+            hợp global, family-specific và biến thể anchor 50. Quy tắc trọng số
+            và scale blend chính xác chưa có manifest; công thức sau chỉ mô tả ý
+            tưởng chung.
+          </p>
+          <div class="equation">
+            p<sub>blend,f</sub> = Σ w<sub>k,f</sub>p<sub>k</sub> ; &nbsp; w<sub
+              >k,f</sub
+            >
+            ≥ 0, Σ w<sub>k,f</sub> = 1 (minh họa convex blend)
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cấu hình</th>
+                  <th>Giá trị ghi nhận</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Recent / seasonal tokens</td>
+                  <td>16 / 9</td>
+                </tr>
+                <tr>
+                  <td>Encoder / decoder</td>
+                  <td>2 / 2</td>
+                </tr>
+                <tr>
+                  <td>Trainable parameters</td>
+                  <td>742.605</td>
+                </tr>
+                <tr>
+                  <td>Seeds</td>
+                  <td>10 mỗi nhánh PF/PN</td>
+                </tr>
+                <tr>
+                  <td>EMA / snapshots</td>
+                  <td>Có</td>
+                </tr>
+                <tr>
+                  <td>Learning rate, batch size, optimizer, exact loss</td>
+                  <td>Chưa có nguồn xác nhận</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="06-eval" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">06</span>
+            <div>
+              <h2>Kết quả thực nghiệm đã ghi nhận</h2>
+              <p>Phân biệt validation và leaderboard</p>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>RMSLE validation theo nhánh</h3>
+            <div
+              class="chart"
+              id="dl-oof"
+              role="img"
+              aria-label="RMSLE validation theo nhánh"
+            ></div>
+            <p class="caption">
+              Các điểm ghi nhận từ trao đổi dự án; thiếu log gốc, không xác nhận
+              fold/seed chi tiết.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phương pháp</th>
+                  <th>Phạm vi</th>
+                  <th>RMSLE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Patch Transformer PF</td>
+                  <td>Validation ghi nhận</td>
+                  <td>0,38247</td>
+                </tr>
+                <tr>
+                  <td>Patch Transformer PN</td>
+                  <td>Validation ghi nhận</td>
+                  <td>0,38322</td>
+                </tr>
+                <tr>
+                  <td>Family stacked blend</td>
+                  <td>OOF/validation ghi nhận</td>
+                  <td>0,37827</td>
+                </tr>
+                <tr>
+                  <td>Stacked ensemble</td>
+                  <td>Public Kaggle</td>
+                  <td>0,37389</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Family Blend thấp hơn hai nhánh độc lập, gợi ý lợi ích của ensemble
+            trên kết quả đã ghi nhận. Không so trực tiếp OOF với Public để kết
+            luận mức cải thiện, vì tập dữ liệu khác nhau. Điểm của kiến trúc
+            Patch Transformer thuần chưa đủ để kết luận tốt hơn tất cả expert.
+          </p>
+          <div class="note info">
+            Không tạo learning curve giả dưới tên thực nghiệm. Khi có log thật,
+            nạp bảng OOF ở trang Phân tích & XAI; số epoch/loss chưa được xác
+            minh.
+          </div>
+        </section>
+      </div>
+      <div class="page-nav">
+        <a class="btn ghost" href="/nondl">← Non-DL</a
+        ><a class="btn" href="/analysis">Phân tích & XAI →</a>
+      </div>
+      <footer>
+        STORE SALES · INT3405 ·
+        <a
+          href="https://www.kaggle.com/competitions/store-sales-time-series-forecasting"
+          target="_blank"
+          rel="noopener"
+          >Kaggle dataset ↗</a
+        ><span>Phân biệt dữ liệu tham chiếu / minh họa / dữ liệu nạp.</span>
+      </footer>
+    </main>
+    <script type="application/json" id="page-config">
+      { "page": "dl" }
+    </script>
+  </body>
+</html>

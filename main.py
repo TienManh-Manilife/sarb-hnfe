@@ -171,6 +171,13 @@ def main():
             "lt.cmd" if sys.platform == "win32" else "lt"
         )
 
+        # Tìm trong thư mục npm mặc định nếu PATH chưa cập nhật
+        if not lt_command and sys.platform == "win32":
+            fallback = Path.home() / "AppData" / "Roaming" / "npm" / "lt.cmd"
+
+            if fallback.is_file():
+                lt_command = str(fallback)
+
         if not lt_command:
             print("[ERROR] LocalTunnel not found.")
             print(f"[INFO] Local URL: {LOCAL_URL}")

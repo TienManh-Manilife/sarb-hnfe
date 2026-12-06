@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7e5cb" />
+    <title>Adaptive Residual Boosting | Store Sales Research</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div id="progress"></div>
+    <aside id="sidebar">
+      <a class="brand" href="/"
+        ><div class="logo">S<span>↗</span></div>
+        <div><b>STORE SALES</b><small>FORECASTING LAB</small></div></a
+      >
+      <div class="course">
+        INT3405 • HỌC MÁY<br /><span>Báo cáo nghiên cứu</span>
+      </div>
+      <nav>
+        <a href="/" class=""
+          ><span class="navnum">01</span
+          ><span><b>Tổng quan</b><small>Bài toán & mục tiêu</small></span></a
+        ><a href="/preprocess" class=""
+          ><span class="navnum">02</span
+          ><span><b>Tiền xử lý</b><small>EDA & dữ liệu đầu vào</small></span></a
+        ><a href="/nondl" class="active"
+          ><span class="navnum">03</span
+          ><span
+            ><b>Non-DL</b><small>Adaptive residual boosting</small></span
+          ></a
+        ><a href="/dl" class=""
+          ><span class="navnum">04</span
+          ><span
+            ><b>Deep Learning</b><small>Patch Transformer ensemble</small></span
+          ></a
+        ><a href="/analysis" class=""
+          ><span class="navnum">05</span
+          ><span
+            ><b>Phân tích & XAI</b><small>Đánh giá & giải thích</small></span
+          ></a
+        >
+        <!-- <a href="/demo" class=""
+          ><span class="navnum">06</span
+          ><span><b>Demo dự báo</b><small>Forecast explorer</small></span></a
+        > -->
+      </nav>
+      <div class="sidefoot">
+        <span class="dot"></span> Research dashboard<br /><small
+          >Corporación Favorita · Ecuador</small
+        >
+      </div>
+    </aside>
+    <main>
+      <div class="top">
+        <button class="menu" id="menu" aria-label="Mở điều hướng">☰</button
+        ><span>RESEARCH REPORT / 03</span
+        ><button class="smallbtn" id="print" type="button">In báo cáo</button>
+      </div>
+      <header class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">
+            NON-DEEP LEARNING <span>✦</span> CHƯƠNG 03 / 06
+          </div>
+          <h1>Adaptive Residual Boosting</h1>
+          <p>
+            Global LightGBM, seasonal residual và family experts: giải pháp
+            Non-DL được chọn để báo cáo.
+          </p>
+          <div class="hero-meta">
+            <span>54 cửa hàng</span><span>33 nhóm sản phẩm</span
+            ><span>16 ngày dự báo</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb o1"></div>
+          <div class="orb o2"></div>
+          <svg viewBox="0 0 240 160">
+            <path
+              d="M10 130 H230 M10 95 H230 M10 60 H230 M10 25 H230"
+              stroke="white"
+              opacity=".45"
+              fill="none"
+            />
+            <path
+              d="M10 130 L35 107 60 119 85 68 110 84 135 46 160 68 185 29 210 42 230 12 L230 145 L10 145Z"
+              fill="#fff"
+              opacity=".18"
+            />
+            <path
+              d="M10 130 L35 107 60 119 85 68 110 84 135 46 160 68 185 29 210 42 230 12"
+              stroke="white"
+              stroke-width="4"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </header>
+      <div class="toc">
+        <span>NỘI DUNG</span><a href="#01-idea">Ý tưởng</a
+        ><a href="#02-arch">Kiến trúc</a><a href="#03-lightgbm">LightGBM</a
+        ><a href="#04-ensemble">Ensemble</a><a href="#05-out">Kết quả</a>
+      </div>
+      <div class="body-content">
+        <div class="metrics">
+          <article class="metric">
+            <span>Public RMSLE</span><strong>0,41900</strong
+            ><small>Điểm đã ghi nhận</small>
+          </article>
+          <article class="metric">
+            <span>Horizon</span><strong>16</strong
+            ><small>Direct multi-horizon</small>
+          </article>
+          <article class="metric">
+            <span>Family experts</span><strong>≤ 33</strong
+            ><small>Chọn qua kiểm định</small>
+          </article>
+          <article class="metric">
+            <span>CV</span><strong>5 folds</strong><small>4 dev + 1 gate</small>
+          </article>
+        </div>
+        <section id="01-idea" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">01</span>
+            <div>
+              <h2>Ý tưởng Adaptive Residual Boosting</h2>
+              <p>Học cấu trúc nhu cầu chung trước, học sai lệch sau</p>
+            </div>
+          </div>
+          <p>
+            Doanh số mỗi chuỗi có quy mô và tính mùa vụ khác nhau. Nếu học trực
+            tiếp toàn bộ sales, mô hình phải đồng thời giải quyết mức nền, mùa
+            vụ và ảnh hưởng ngoại sinh. Seasonal baseline cung cấp mức kỳ vọng
+            theo lịch sử cùng thứ trong tuần; residual learning tập trung vào
+            phần chưa được giải thích. Global model chia sẻ thông tin giữa 1.782
+            chuỗi; expert riêng theo family giúp học hành vi đặc thù khi đủ dữ
+            liệu.
+          </p>
+          <div class="flow">
+            <div class="node">
+              <b>Origin + h</b><span>Mẫu tabular theo ngày đích</span>
+            </div>
+            <div class="node">
+              <b>Seasonal context</b><span>Mức nền b và feature động</span>
+            </div>
+            <div class="node">
+              <b>Direct & residual</b><span>Hai LightGBM toàn cục</span>
+            </div>
+            <div class="node">
+              <b>Family experts</b><span>Học residual chuyên biệt</span>
+            </div>
+            <div class="node">
+              <b>Log-space blend</b><span>Gate → expm1 → submission</span>
+            </div>
+          </div>
+          <div class="two">
+            <div class="feature">
+              <h3>Global direct</h3>
+              <div class="equation">p<sub>d</sub> = f<sub>d</sub>(x) ≈ z</div>
+              <p>Học log-sales trực tiếp, tối ưu RMSE trên log scale.</p>
+            </div>
+            <div class="feature">
+              <h3>Global residual</h3>
+              <div class="equation">
+                r = z − b ; p<sub>r</sub> = b + f<sub>r</sub>(x)
+              </div>
+              <p>Học mức điều chỉnh quanh baseline b trên log scale.</p>
+            </div>
+          </div>
+        </section>
+        <section id="02-arch" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <div>
+              <h2>Kiến trúc chi tiết và luồng dữ liệu</h2>
+              <p>Các nhánh dự báo hoạt động song song</p>
+            </div>
+          </div>
+          <div class="architecture">
+            <div class="arch-root">
+              Input x(o,h,s,f) · past context + future-known + static
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-root pale">
+              Seasonal baseline b(o,h,s,f) + đa độ phân giải
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-branches">
+              <div>
+                <b>Global Direct</b><span>LightGBM · target z</span
+                ><em>p<sub>d</sub></em>
+              </div>
+              <div>
+                <b>Global Residual</b><span>LightGBM · target z − b</span
+                ><em>p<sub>r</sub></em>
+              </div>
+              <div>
+                <b>Family Experts</b><span>LightGBM · target z − b</span
+                ><em>p<sub>e,f</sub></em>
+              </div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-root">Global blend + family-specific gate</div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-root dark">clip → expm1 → 28.512 predictions</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Input block</th>
+                  <th>Đặc trưng / cách tạo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Recent demand</td>
+                  <td>
+                    Lag, rolling, log-sales, tỷ lệ zero, mức gần đây cùng thứ
+                  </td>
+                </tr>
+                <tr>
+                  <td>Multi-resolution</td>
+                  <td>
+                    Tăng trưởng theo 7/14/28/56 ngày, cùng kỳ năm, Fourier bậc
+                    2/3
+                  </td>
+                </tr>
+                <tr>
+                  <td>Cross-series</td>
+                  <td>Mức sales store/family, nhóm cửa hàng, family ID</td>
+                </tr>
+                <tr>
+                  <td>Future target</td>
+                  <td>
+                    Horizon, ngày trong tuần, tháng, holiday/workday, promotion
+                  </td>
+                </tr>
+                <tr>
+                  <td>Context</td>
+                  <td>
+                    Khuyến mãi toàn kỳ và coverage; oil/transactions cần audit
+                    thời điểm
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Với mỗi origin, tạo tối đa 16 × 1.782 = 28.512 hàng feature. Mỗi
+            hàng đại diện một horizon và một series, không cần đưa dự báo bước
+            trước làm đầu vào bước sau. Cấu hình MAX có nhánh CatBoost tùy chọn,
+            không khẳng định nhánh đó được dùng trong submission tốt nhất.
+          </p>
+        </section>
+        <section id="03-lightgbm" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <div>
+              <h2>Cơ chế học của LightGBM</h2>
+              <p>Gradient boosting trên cây quyết định</p>
+            </div>
+          </div>
+          <div class="equation">
+            F<sub>m</sub>(x) = F<sub>m−1</sub>(x) + η · tree<sub>m</sub>(x)
+          </div>
+          <p>
+            Với squared error, gradient âm tỷ lệ với residual giữa nhãn và dự
+            đoán hiện tại. Các cây liên tiếp học hướng sửa lỗi; leaf-wise
+            splitting chọn lá có gain lớn, cần giới hạn
+            num_leaves/min_data_in_leaf và regularization để giảm overfit. Đặc
+            trưng categorical có thể được xử lý trực tiếp.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hyperparameter (FULL)</th>
+                  <th>Global</th>
+                  <th>Family expert</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Learning rate</td>
+                  <td>0,042</td>
+                  <td>0,040</td>
+                </tr>
+                <tr>
+                  <td>Num leaves</td>
+                  <td>39</td>
+                  <td>19</td>
+                </tr>
+                <tr>
+                  <td>Min data in leaf</td>
+                  <td>140</td>
+                  <td>100</td>
+                </tr>
+                <tr>
+                  <td>Boosting rounds</td>
+                  <td>575</td>
+                  <td>375</td>
+                </tr>
+                <tr>
+                  <td>L2</td>
+                  <td>5</td>
+                  <td>7</td>
+                </tr>
+                <tr>
+                  <td>Feature / bagging fraction</td>
+                  <td>0,88 / 0,86</td>
+                  <td>0,88 / 0,86</td>
+                </tr>
+                <tr>
+                  <td>Max bin / seed</td>
+                  <td>95 / 2026</td>
+                  <td>95 / 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="equation">
+            w(o) = exp[−ln(2) · max(0, t<sub>ref</sub> − o) / 340]
+          </div>
+          <div class="chart-card">
+            <h3>Trọng số theo tuổi dữ liệu</h3>
+            <div
+              class="chart"
+              id="recency"
+              role="img"
+              aria-label="Trọng số theo tuổi dữ liệu"
+            ></div>
+            <p class="caption">
+              Công thức cấu hình half-life 340 ngày; đồ thị tính trực tiếp từ
+              công thức, không phải log thực nghiệm.
+            </p>
+          </div>
+          <p>
+            Mẫu cũ vẫn đóng góp nhưng thấp hơn: tại 340 ngày, trọng số bằng 0,5.
+            Trong code, t_ref = 15/08/2017. Mẫu train được lấy theo origin,
+            stride FULL = 12 ngày.
+          </p>
+        </section>
+        <section id="04-ensemble" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">04</span>
+            <div>
+              <h2>Adaptive blending và kiểm định expert</h2>
+              <p>Chọn trọng số theo dữ liệu có nhãn, không theo Public LB</p>
+            </div>
+          </div>
+          <div class="equation">
+            g = (1−w<sub>r</sub>)p<sub>d</sub> + w<sub>r</sub>p<sub>r</sub>
+          </div>
+          <div class="equation">
+            p = (1−w<sub>f</sub>)g + w<sub>f</sub>p<sub>e,f</sub> &nbsp; ;
+            &nbsp; ŷ = exp(clip(p,0,15))−1
+          </div>
+          <p>
+            Trọng số residual tìm trong {0; 0,2; …; 1}. Trọng số expert tìm
+            trong {0; 0,1; 0,2; 0,35; 0,5; 0,65; 0,8}. Chọn trên 4 dev folds với
+            penalty co về 0; expert không đủ 1.000 mẫu hoặc không cải thiện đủ
+            thì bị loại. Fold gate chấp nhận nếu RMSLE ensemble ≤ RMSLE global +
+            0,0004; nếu không, toàn bộ expert weights về 0.
+          </p>
+          <div class="chart-card">
+            <h3>Minh họa baseline và residual</h3>
+            <div
+              class="chart"
+              id="residual-demo"
+              role="img"
+              aria-label="Minh họa baseline và residual"
+            ></div>
+            <p class="caption">
+              Dữ liệu mô phỏng cơ chế, không phải dự báo hoặc backtest thật.
+            </p>
+          </div>
+          <div class="interactive">
+            <label for="blend"
+              >Thử trọng số residual <output id="blend-out">50%</output></label
+            ><input type="range" id="blend" min="0" max="100" value="50" />
+            <div id="blend-chart" class="chart"></div>
+            <p class="caption">
+              Ví dụ tổng hợp hai nhánh trên log scale; thay đổi slider không tác
+              động mô hình đã huấn luyện.
+            </p>
+          </div>
+          <p>
+            Code còn hỗ trợ log-space blend với dự đoán lưu trữ từ phương pháp
+            trước đó (20% hoặc 40% ứng viên mới). ZIP không có manifest của
+            submission đạt 0,41900, vì vậy không gán chính xác trọng số cuối
+            hoặc khẳng định expert gate đã được chấp nhận ở lần nộp này.
+          </p>
+        </section>
+        <section id="05-out" class="section reveal">
+          <div class="section-head">
+            <span class="section-num">05</span>
+            <div>
+              <h2>Kết quả và giới hạn</h2>
+              <p>Điểm Public Kaggle đã ghi nhận</p>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>So sánh với seasonal LightGBM</h3>
+            <div
+              class="chart"
+              id="score-non"
+              role="img"
+              aria-label="So sánh với seasonal LightGBM"
+            ></div>
+            <p class="caption">
+              0,45019 → 0,41900, cải thiện tương đối khoảng 6,93%; cùng metric
+              Public RMSLE, không phải so sánh OOF.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ưu điểm</th>
+                  <th>Giới hạn</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Hiệu quả với dữ liệu tabular, học nonlinear và tương tác
+                  </td>
+                  <td>Feature engineering thủ công và nhiều cache</td>
+                </tr>
+                <tr>
+                  <td>Global + family giảm sai lệch đặc thù</td>
+                  <td>Expert có thể overfit nhóm ít dữ liệu</td>
+                </tr>
+                <tr>
+                  <td>
+                    Residual quanh seasonal baseline giảm gánh nặng học mức nền
+                  </td>
+                  <td>Baseline kém khi nhu cầu đổi chế độ đột ngột</td>
+                </tr>
+                <tr>
+                  <td>Có thể giải thích bằng TreeSHAP</td>
+                  <td>
+                    Blend nhiều nhánh cần giải thích riêng baseline và ensemble
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note info">
+            Chưa có file backtest/weights thật trong ZIP. Không dựng đường fold
+            giả làm kết quả. Trang XAI có phần nạp OOF và SHAP để bổ sung số
+            liệu thực nghiệm.
+          </div>
+        </section>
+      </div>
+      <div class="page-nav">
+        <a class="btn ghost" href="/preprocess">← Tiền xử lý</a
+        ><a class="btn" href="/dl">Deep Learning →</a>
+      </div>
+      <footer>
+        STORE SALES · INT3405 ·
+        <a
+          href="https://www.kaggle.com/competitions/store-sales-time-series-forecasting"
+          target="_blank"
+          rel="noopener"
+          >Kaggle dataset ↗</a
+        ><span>Phân biệt dữ liệu tham chiếu / minh họa / dữ liệu nạp.</span>
+      </footer>
+    </main>
+    <script type="application/json" id="page-config">
+      { "page": "nondl" }
+    </script>
+  </body>
+</html>

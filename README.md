@@ -1,8 +1,8 @@
 <div align="center">
 
-# SARB &
+# SARB & HNFE
 
-## STORE SALES - TIME SERIES FORECASTING
+## A STUDY OF SARB AND HNFE FOR SALES FORECASTING
 
 ### 🚀 Machine Learning for Retail Sales Prediction
 
@@ -44,7 +44,7 @@ _giải quyết bài toán dự báo doanh số bán hàng trên dữ liệu chu
 - [Nội dung nghiên cứu](#-nội-dung-nghiên-cứu)
 - [Cuộc thi](#-cuộc-thi)
 - [Phần 1 - Giải pháp SARB (Non Deep learning)](#phần-1---giải-pháp-sarb-non-deep-learning)
-- [Phần 2 - Giải pháp Deep learning](#phần-2---giải-pháp-deep-learning)
+- [Phần 2 - Giải pháp HNFE (Deep learning)](#phần-2---giải-pháp-deep-learning)
 
 ---
 
@@ -98,6 +98,6 @@ thiết kế mô hình và thực nghiệm, dự án hướng tới nâng cao
 
 Chi tiết tại: [SARB/SARB.md](SARB/SARB.md)
 
-## Phần 2 - Giải pháp Deep learning
+## Phần 2 - Giải pháp HNFE (Deep learning)
 
-Chi tiết tại:
+Chi tiết tại: [HNFE/HNFE.md](HNFE/HNFE.md)

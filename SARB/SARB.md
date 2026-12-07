@@ -121,7 +121,7 @@ Phân tích khám phá sử dụng **2.886.840 bản ghi**, từ 01/01/2013 đ�
 
 _Hình 2.2. Phân phối sales và log1p(sales). Nguồn: analysis/sales_distribution.png._
 
-Trung bình sales là 353,24 nhưng trung vị chỉ 10; P95 là 1.935, P99 là 5.441,01 và cực đại 124.717. Chênh lệch lớn giữa trung bình và trung vị cho thấy đuôi phải dài. Skewness giảm từ 7,4838 xuống 0,4199 sau log1p; tỷ lệ zero vẫn giữ nguyên 31,9587%. Log1p không loại bỏ doanh số thấp, đồng thời giảm ảnh hưởng của những giá trị rất lớn lên mục tiêu hồi quy. Điều này phù hợp với RMSLE của cuộc thi. Không khẳng định log-sales có phân phối chuẩn chỉ dựa vào skewness.
+Trung bình sales là 353,24 nhưng trung vị chỉ 10; P95 là 1.935, P99 là 5.441,01 và cực đại 124.717. Chênh lệch lớn giữa trung bình và trung vị cho thấy đuôi phải dài. Skewness giảm từ 7,4838 xuống 0,4199 sau log1p; tỷ lệ zero vẫn giữ nguyên 31,9587%. Log1p không loại bỏ doanh số thấp, đồng thời giảm ảnh hưởng của những giá trị rất lớn lên mục tiêu hồi quy. Điều này phù hợp với RMSLE của cuộc thi.
 
 ## 2.4. Xu hướng và mùa vụ theo thời gian
 

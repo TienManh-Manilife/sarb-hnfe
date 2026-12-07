@@ -1,0 +1,51 @@
+stage,section,status,detail
+2017-06-12,lgb_residual/global_local,ok,
+2017-06-12,lgb_recent/global_local,ok,
+2017-06-12,cat_residual/global_local,ok,
+2017-06-12,architecture,ok,
+2017-06-28,lgb_residual/global_local,ok,
+2017-06-28,lgb_recent/global_local,ok,
+2017-06-28,cat_residual/global_local,ok,
+2017-06-28,architecture,ok,
+2017-07-14,lgb_residual/global_local,ok,
+2017-07-14,lgb_recent/global_local,ok,
+2017-07-14,cat_residual/global_local,ok,
+2017-07-14,architecture,ok,
+2017-07-30,lgb_residual/global_local,ok,
+2017-07-30,lgb_residual/interaction,unsupported,AttributeError: 'TreeEnsemble' object has no attribute 'values'. Native categorical split interaction may be unsupported by this backend; do not replace by fabricated values.
+2017-07-30,lgb_recent/global_local,ok,
+2017-07-30,lgb_recent/interaction,unsupported,AttributeError: 'TreeEnsemble' object has no attribute 'values'. Native categorical split interaction may be unsupported by this backend; do not replace by fabricated values.
+2017-07-30,cat_residual/global_local,ok,
+2017-07-30,cat_residual/interaction,unsupported,"AssertionError: 
+Not equal to tolerance rtol=0.0001, atol=1e-05
+
+Mismatched elements: 24 / 1136 (2.11%)
+Max absolute difference among violations: 0.00023042
+Max relative difference among violations: 0.44629524
+ ACTUAL: array([[ 0.004965,  0.007107, -0.005344, ...,  0.008118, -0.049302,
+        -0.009049],
+       [ 0.000733,  0.005889,  0.023321, ...,  0.005707, -0.050922,...
+ DESIRED: array([[ 0.004965,  0.007074, -0.005113, ...,  0.008118, -0.049302,
+        -0.009049],
+       [ 0.000733,  0.005857,  0.023386, ...,  0.005707, -0.050922,.... Native categorical split interaction may be unsupported by this backend; do not replace by fabricated values."
+2017-07-30,architecture,ok,
+2017-07-30,ensemble_group_shap,ok,
+final,lgb_residual/global_local,ok,
+final,lgb_residual/interaction,unsupported,AttributeError: 'TreeEnsemble' object has no attribute 'values'. Native categorical split interaction may be unsupported by this backend; do not replace by fabricated values.
+final,lgb_recent/global_local,ok,
+final,lgb_recent/interaction,unsupported,AttributeError: 'TreeEnsemble' object has no attribute 'values'. Native categorical split interaction may be unsupported by this backend; do not replace by fabricated values.
+final,cat_residual/global_local,ok,
+final,cat_residual/interaction,unsupported,"AssertionError: 
+Not equal to tolerance rtol=0.0001, atol=1e-05
+
+Mismatched elements: 32 / 1136 (2.82%)
+Max absolute difference among violations: 0.00046098
+Max relative difference among violations: 4.75896568
+ ACTUAL: array([[ 0.00597 ,  0.011312,  0.004449, ...,  0.003558, -0.05844 ,
+        -0.01248 ],
+       [ 0.002497,  0.010387,  0.005752, ...,  0.00346 , -0.051661,...
+ DESIRED: array([[ 0.00597 ,  0.011294,  0.004345, ...,  0.003558, -0.05844 ,
+        -0.01248 ],
+       [ 0.002497,  0.010369,  0.005665, ...,  0.00346 , -0.051661,.... Native categorical split interaction may be unsupported by this backend; do not replace by fabricated values."
+final,architecture,ok,
+final,ensemble_group_shap,ok,

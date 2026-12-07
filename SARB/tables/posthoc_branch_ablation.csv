@@ -1,0 +1,6 @@
+Loại bỏ,Phương án,LOFO global,LOFO family,Audit RMSLE,Delta Audit
+Không (SARB đầy đủ),family,0.37772417,0.37768015,0.40088972,0.0
+baseline,family,0.37772417,0.37766674,0.40083888,-5.0842762e-05
+lgb_residual,global,0.37762168,0.3776629,0.40083033,-5.939603e-05
+lgb_recent,family,0.3783001,0.3782773,0.40283537,0.0019456446
+cat_residual,global,0.37943935,0.379685,0.40424418,0.00335446

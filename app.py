@@ -1,5 +1,8 @@
+import json
+import os
 from pathlib import Path
-from fastapi import FastAPI
+
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -29,13 +32,19 @@ def analysis(): return page('analysis')
 @app.get('/demo')
 def demo(): return page('demo')
 
-import json
-import os
-from fastapi import HTTPException
+
+@app.get('/demo/submission.csv')
+def download_submission():
+    path = BASE / 'nondl' / 'submission.csv'
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail='Submission CSV is unavailable')
+    return FileResponse(path, media_type='text/csv', filename='submission.csv')
+
 
 @app.get('/api/config')
 def config():
-    return {'hf_space_url': os.environ.get('HF_SPACE_URL', '')}
+    space_url = os.environ.get('HF_SPACE_URL', '')
+    return {'hf_url': os.environ.get('HF_URL') or space_url, 'hf_space_url': space_url}
 
 @app.get('/api/audit')
 def audit():

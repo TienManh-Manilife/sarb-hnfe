@@ -76,6 +76,8 @@ P' = 0  nếu doanh số 365 ngày trước origin bằng 0 và chuỗi đã có
 | | Public |
 |---|---|
 | V7H global | 0.36826 |
-| V8H noV83 | |
-| V9H noV83_uniform_pp | |
+| V8H noV83 | **0.36820** |
+| V9H noV83_uniform_pp (REBUILD từ output V7H/V8H) | 0.36841 |
 | V9H noV83_uniform | |
+
+Trên LB, trọng số đều + hậu xử lý kém trọng số học trên fold 0.0002, ngược với kết quả fold (chênh 0.00015, trong mức nhiễu). Bản FULL nên ưu tiên `noV83`.

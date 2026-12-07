@@ -88,6 +88,6 @@ Khi output V7H được gắn vào input, mỗi mô hình V7H được gộp v�
 | | Public |
 |---|---|
 | V7H global (bài tốt nhất trước đó) | 0.36826 |
-| V8H noV83 | |
+| V8H noV83 | **0.36820** |
 | V8H noV83_family | |
 | V8H global | |

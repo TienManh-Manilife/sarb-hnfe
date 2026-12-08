@@ -1,6 +1,6 @@
 # Giải pháp HNFE – DỰ BÁO DOANH SỐ BÁN HÀNG — STORE SALES TIME SERIES FORECASTING
 
-**Báo cáo môn Học máy (INT3405) — Giải pháp Deep Learning: Heterogeneous Neural Forecasting Ensemble (HNFE)**
+**Giải pháp Deep Learning: Heterogeneous Neural Forecasting Ensemble (HNFE)**
 
 **Phạm vi:** Bài toán, phân tích dữ liệu, tiền xử lý và trích xuất đặc trưng, ý tưởng, kiến trúc, thực nghiệm và XAI.
 
@@ -46,7 +46,7 @@ Trong đó $\mathcal H$ biểu diễn lịch sử doanh số và khuyến mãi, 
 
 Dữ liệu doanh số có khóa logic `(date, store_nbr, family)`, metadata cửa hàng liên kết theo `store_nbr`, dữ liệu ngày lễ liên kết theo ngày và phạm vi quốc gia, tỉnh hoặc thành phố. Giá dầu và giao dịch cung cấp ngữ cảnh mô tả trong EDA; HNFE không đưa chúng vào đầu vào của các mạng dự báo.
 
-![Hình 2.1. ERD logic của các bảng dữ liệu](analysis/erd.png)
+![Hình 2.1. ERD logic của các bảng dữ liệu](hnfe_v9h/analysis/erd.png)
 
 _Hình 2.1. ERD logic của các bảng dữ liệu._
 
@@ -97,7 +97,7 @@ EDA định lượng sử dụng 2.886.840 quan sát đến 12/06/2017, trước
 | sales      | 2886840.0000 | 353.2425 | 1093.3375 | 0.0000 | 0.0000 | 10.0000 | 192.8498 | 1935.0000 | 5441.0140 | 124717.0000 |   7.4838 |     0.3196 |
 | log_sales  | 2886840.0000 |   2.8994 |    2.6978 | 0.0000 | 0.0000 |  2.3979 |   5.2671 |    7.5684 |    8.6019 |     11.7338 |   0.4199 |     0.3196 |
 
-![Hình 2.2. Phân phối doanh số trước và sau log1p](analysis/sales_distribution.png)
+![Hình 2.2. Phân phối doanh số trước và sau log1p](hnfe_v9h/analysis/sales_distribution.png)
 
 _Hình 2.2. Phân phối doanh số trước và sau log1p._
 
@@ -105,11 +105,11 @@ Doanh số trung bình là 353,24 nhưng trung vị chỉ 10, P95 đạt 1.935 v
 
 ## 2.4. Xu hướng và mùa vụ
 
-![Hình 2.3. Doanh số theo ngày, tháng và chu kỳ lịch](analysis/sales_over_time.png)
+![Hình 2.3. Doanh số theo ngày, tháng và chu kỳ lịch](hnfe_v9h/analysis/sales_over_time.png)
 
 _Hình 2.3. Doanh số theo ngày, tháng và chu kỳ lịch._
 
-![Hình 2.4. Tự tương quan của tổng doanh số](analysis/sales_acf.png)
+![Hình 2.4. Tự tương quan của tổng doanh số](hnfe_v9h/analysis/sales_acf.png)
 
 _Hình 2.4. Tự tương quan của tổng doanh số._
 
@@ -125,7 +125,7 @@ Trung bình Chủ nhật đạt khoảng 815.729, cao hơn thứ Năm (499.160) 
 
 ## 2.5. Khác biệt giữa cửa hàng và family
 
-![Hình 2.5. Tổng doanh số theo cửa hàng](analysis/sales_by_store.png)
+![Hình 2.5. Tổng doanh số theo cửa hàng](hnfe_v9h/analysis/sales_by_store.png)
 
 _Hình 2.5. Tổng doanh số theo cửa hàng._
 
@@ -137,7 +137,7 @@ _Hình 2.5. Tổng doanh số theo cửa hàng._
 |         3 | Quito | D    | 48167356.11 |     901.00 |
 |        49 | Quito | A    | 41210145.91 |     770.86 |
 
-![Hình 2.6. Doanh số và tỷ lệ zero theo nhóm sản phẩm](analysis/sales_by_family.png)
+![Hình 2.6. Doanh số và tỷ lệ zero theo nhóm sản phẩm](hnfe_v9h/analysis/sales_by_family.png)
 
 _Hình 2.6. Doanh số và tỷ lệ zero theo nhóm sản phẩm._
 
@@ -164,7 +164,7 @@ Ba family GROCERY I, BEVERAGES và PRODUCE chiếm khoảng 63,44% doanh số ED
 
 ## 2.6. Các yếu tố ngoại sinh
 
-![Hình 2.7. Khuyến mãi, giá dầu, giao dịch và sự kiện](analysis/exogenous_analysis.png)
+![Hình 2.7. Khuyến mãi, giá dầu, giao dịch và sự kiện](hnfe_v9h/analysis/exogenous_analysis.png)
 
 _Hình 2.7. Khuyến mãi, giá dầu, giao dịch và sự kiện._
 
@@ -244,8 +244,7 @@ Mặt nạ valid dùng trong thống kê lịch sử và loss của các nhánh;
 Đặt $p_{t,s,f}$ là khuyến mãi gốc, $c_{t,f}=\sum_s\mathbf{1}(p_{t,s,f}>0)$. Cờ bất thường family-day:
 
 $$
-A_{t,f}=\mathbf{1}\left(c_{t,f}-\max_{u=t-365}^{t-1}c_{u,f}>3
-ight).
+A_{t,f}=\mathbf{1}\left(c_{t,f}-\max_{u=t-365}^{t-1}c_{u,f}>3\right).
 $$
 
 Cửa sổ yêu cầu tối thiểu 60 ngày lịch sử. Gọi $P_t=\sum_{s,f}p_{t,s,f}$, $R_t=\operatorname{median}(P_{t-7},P_{t-14},\ldots,P_{t-56})$. Cờ toàn ngày được bật khi có ít nhất một family bị gắn cờ, $R_t>0$ và $P_t>1,45R_t$.
@@ -322,7 +321,7 @@ Mỗi mẫu graph có 84 kênh số cho mỗi store, ngữ cảnh lịch riêng 
 
 ## 3.5. Quy trình thẩm định và chống rò rỉ
 
-![Hình 3.1. Quy trình rolling-origin và final fit](analysis/validation_pipeline.png)
+![Hình 3.1. Quy trình rolling-origin và final fit](hnfe_v9h/analysis/validation_pipeline.png)
 
 _Hình 3.1. Quy trình rolling-origin và final fit._
 
@@ -652,7 +651,7 @@ Mỗi fold có 28.512 nhãn quan sát, tổng 114.048 nhãn thẩm định. Bả
 | Family       |   0.372025 |   0.361390 |   0.380688 |   0.380819 | 0.373730 |
 | Uniform + PP |   0.372647 |   0.361905 |   0.382283 |   0.384339 | 0.375293 |
 
-![Hình 6.1. RMSLE của các phương án ensemble theo fold](validation/validation_by_fold.png)
+![Hình 6.1. RMSLE của các phương án ensemble theo fold](hnfe_v9h/validation/validation_by_fold.png)
 
 _Hình 6.1. RMSLE của các phương án ensemble theo fold._
 
@@ -794,7 +793,7 @@ Giữ nguyên các dự báo thành phần đã học, bỏ lần lượt một 
 | v3h                |  -0.000018 |  -0.000152 |  -0.000437 |   0.000409 |  -0.000049 |
 | v4h                |   0.000106 |  -0.000146 |  -0.000797 |  -0.000047 |  -0.000221 |
 
-![Hình 6.2. Độ nhạy khi loại từng member trên fold 4](xai/2017-07-30/member_removal_sensitivity.png)
+![Hình 6.2. Độ nhạy khi loại từng member trên fold 4](hnfe_v9h/xai/2017-07-30/member_removal_sensitivity.png)
 
 _Hình 6.2. Độ nhạy khi loại từng member trên fold 4._
 
@@ -859,31 +858,31 @@ Loss ghi theo các bước optimizer. Bảng sử dụng median của loss bư�
 | hurdle_matched |  40 | 3800.000000 |  5.342659 | 0.188824 | 0.189945 |
 | store          |  40 | 3800.000000 | 16.004564 | 0.146444 | 0.151210 |
 
-![Hình 6.3 (store). Batch loss tại fold 4, seed 211](training/2017-07-30/store/seed_211/store_loss.png)
+![Hình 6.3 (store). Batch loss tại fold 4, seed 211](hnfe_v9h/training/2017-07-30/store/seed_211/store_loss.png)
 
 _Hình 6.3 (store). Batch loss tại fold 4, seed 211._
 
-![Hình 6.3 (hurdle). Batch loss tại fold 4, seed 211](training/2017-07-30/hurdle/seed_211/hurdle_loss.png)
+![Hình 6.3 (hurdle). Batch loss tại fold 4, seed 211](hnfe_v9h/training/2017-07-30/hurdle/seed_211/hurdle_loss.png)
 
 _Hình 6.3 (hurdle). Batch loss tại fold 4, seed 211._
 
-![Hình 6.3 (hurdle_matched). Batch loss tại fold 4, seed 211](training/2017-07-30/hurdle_matched/seed_211/hurdle_matched_loss.png)
+![Hình 6.3 (hurdle_matched). Batch loss tại fold 4, seed 211](hnfe_v9h/training/2017-07-30/hurdle_matched/seed_211/hurdle_matched_loss.png)
 
 _Hình 6.3 (hurdle_matched). Batch loss tại fold 4, seed 211._
 
-![Hình 6.3 (factor). Batch loss tại fold 4, seed 211](training/2017-07-30/factor/seed_211/factor_loss.png)
+![Hình 6.3 (factor). Batch loss tại fold 4, seed 211](hnfe_v9h/training/2017-07-30/factor/seed_211/factor_loss.png)
 
 _Hình 6.3 (factor). Batch loss tại fold 4, seed 211._
 
-![Hình 6.3 (calendar). Batch loss tại fold 4, seed 211](training/2017-07-30/adaptive/seed_211/calendar_loss.png)
+![Hình 6.3 (calendar). Batch loss tại fold 4, seed 211](hnfe_v9h/training/2017-07-30/adaptive/seed_211/calendar_loss.png)
 
 _Hình 6.3 (calendar). Batch loss tại fold 4, seed 211._
 
-![Hình 6.3 (adaptive). Batch loss tại fold 4, seed 211](training/2017-07-30/adaptive/seed_211/adaptive_loss.png)
+![Hình 6.3 (adaptive). Batch loss tại fold 4, seed 211](hnfe_v9h/training/2017-07-30/adaptive/seed_211/adaptive_loss.png)
 
 _Hình 6.3 (adaptive). Batch loss tại fold 4, seed 211._
 
-![Hình 6.3 (graph). Batch loss tại fold 4, seed 211](training/2017-07-30/graph/seed_211/graph_loss.png)
+![Hình 6.3 (graph). Batch loss tại fold 4, seed 211](hnfe_v9h/training/2017-07-30/graph/seed_211/graph_loss.png)
 
 _Hình 6.3 (graph). Batch loss tại fold 4, seed 211._
 
@@ -922,11 +921,11 @@ Trên bốn cửa sổ validation, không có horizon kích hoạt guard; trọn
 | v9h_hurdle_matched |   0.325140 |   0.330101 |   0.327660 |   0.332977 | 0.328969 |
 | v9h_store          |   0.325382 |   0.330367 |   0.327326 |   0.333172 | 0.329062 |
 
-![Hình 6.4. Trọng số hiệu dụng các member trên fold 4](xai/2017-07-30/effective_weights.png)
+![Hình 6.4. Trọng số hiệu dụng các member trên fold 4](hnfe_v9h/xai/2017-07-30/effective_weights.png)
 
 _Hình 6.4. Trọng số hiệu dụng các member trên fold 4._
 
-![Hình 6.5. Trọng số hiệu dụng theo horizon trên fold 4](xai/2017-07-30/effective_weight_heatmap.png)
+![Hình 6.5. Trọng số hiệu dụng theo horizon trên fold 4](hnfe_v9h/xai/2017-07-30/effective_weight_heatmap.png)
 
 _Hình 6.5. Trọng số hiệu dụng theo horizon trên fold 4._
 
@@ -990,19 +989,19 @@ Các case được chọn theo dự báo lớn nhất, nhỏ nhất và sai số
 | v9h_hurdle_matched |        0.883578 |    0.006986 |       0.000265 |
 | v9h_store          |        0.880348 |    0.010488 |       0.001728 |
 
-![Hình 6.6. Phân rã case dự báo lớn nhất](xai/2017-07-30/local_high_prediction.png)
+![Hình 6.6. Phân rã case dự báo lớn nhất](hnfe_v9h/xai/2017-07-30/local_high_prediction.png)
 
 _Hình 6.6. Phân rã case dự báo lớn nhất._
 
 **Case A — GROCERY I, store 45, 06/08/2017.** Doanh số thực khoảng 15.190; HNFE dự báo 16.265,78, cao hơn khoảng 7,08%. Các member đóng góp tương đối đồng đều, mỗi giá trị khoảng 0,877–0,889 log-unit; Adaptive có đóng góp số học lớn nhất trong case này. Momentum/hậu xử lý chỉ thay đổi dự báo log khoảng −0,000029. Mức độ đồng thuận cao không bảo đảm dự báo chính xác hoàn toàn.
 
-![Hình 6.7. Phân rã case dự báo bằng zero](xai/2017-07-30/local_low_prediction.png)
+![Hình 6.7. Phân rã case dự báo bằng zero](hnfe_v9h/xai/2017-07-30/local_low_prediction.png)
 
 _Hình 6.7. Phân rã case dự báo bằng zero._
 
 **Case B — BABY CARE, store 1, 31/07/2017.** Doanh số thực và dự báo đều bằng 0. Các member vẫn đóng góp một mức log dương rất nhỏ; tổng điều chỉnh hậu xử lý khoảng −0,010655 đưa kết quả về 0. Đây là ví dụ hậu xử lý đóng vai trò quan trọng hơn khác biệt dự báo giữa các member.
 
-![Hình 6.8. Phân rã case sai số log lớn nhất](xai/2017-07-30/local_large_error.png)
+![Hình 6.8. Phân rã case sai số log lớn nhất](hnfe_v9h/xai/2017-07-30/local_large_error.png)
 
 _Hình 6.8. Phân rã case sai số log lớn nhất._
 
@@ -1017,7 +1016,7 @@ _Hình 6.8. Phân rã case sai số log lớn nhất._
 | 2017-07-14 |  -0.001590 |       0.004409 |    33.40 |    66.59 |       3.553e-15 |       0.000e+00 |
 | 2017-07-30 |  -0.000824 |       0.004523 |    42.47 |    57.52 |       5.329e-15 |       0.000e+00 |
 
-![Hình 6.9. Phân phối điều chỉnh hậu xử lý tại fold 4](xai/2017-07-30/postprocessing_delta.png)
+![Hình 6.9. Phân phối điều chỉnh hậu xử lý tại fold 4](hnfe_v9h/xai/2017-07-30/postprocessing_delta.png)
 
 _Hình 6.9. Phân phối điều chỉnh hậu xử lý tại fold 4._
 

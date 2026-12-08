@@ -222,8 +222,15 @@ $$M^{open}_{t,s}=\mathbf{1}\left(\sum_f y_{t,s,f}>0\right),\qquad M^{valid}_{t,s
 Hai tensor log được xây dựng:
 
 $$
-Z^{label}_{t,s,f}=\begin{cases}\log(1+y_{t,s,f})&M^{seen}=1\\0&\text{ngược lại},\end{cases}\quad
-Z^{hist}_{t,s,f}=M^{valid}_{t,s,f}Z^{label}_{t,s,f}.
+Z^{label}_{t,s,f}=
+\begin{cases}
+\log(1+y_{t,s,f}) & M^{seen}_{t,s,f}=1 \\
+0 & \text{ngược lại}
+\end{cases}
+$$
+
+$$
+Z^{hist}_{t,s,f}=M^{valid}_{t,s,f}Z^{label}_{t,s,f}
 $$
 
 | Đại lượng                                 |   Giá trị |
@@ -295,8 +302,11 @@ Với matched variant, chia log1p(promotion) thành tám bin bằng các ngưỡ
 Nếu $n_b,n_b^+,s_b$ là số quan sát hợp lệ, số quan sát dương và tổng log-sales trong bin $b$, các đặc trưng tương ứng có dạng:
 
 $$
-\frac{n_b}{w},\quad\frac{n_b^+}{n_b+1},\quad\frac{s_b}{n_b^++1},\quad
-\frac{s_b}{n_b+1}-\mu_{28},\quad \frac{n_{>b}-n_{<b}}{w}.
+\frac{n_b}{w},\quad
+\frac{n_b^{+}}{n_b+1},\quad
+\frac{s_b}{n_b^{+}+1},\quad
+\frac{s_b}{n_b+1}-\mu_{28},\quad
+\frac{n_{\gt b}-n_{\lt b}}{w}.
 $$
 
 Làm trơn mẫu số hạn chế mất ổn định khi bin ít quan sát. Khớp promotion ở HNFE là phân nhóm có điều kiện, không phải phép trọng số khoảng cách liên tục.
@@ -585,8 +595,16 @@ Phương án pure chỉ dùng sáu nhánh V9H hợp nhất, uniform dùng 11 mem
 Đặt $g_h=1$ nếu có ít nhất một family bị gắn cờ promotion ở ngày đích của horizon $h$. V1H và V2H là hai member nhạy cảm được đặt trọng số 0 tại horizon bị guard. Trọng số của các member còn lại được chuẩn hóa:
 
 $$
-\tilde w_{k,q,h}=\frac{w_{k,q}\,a_{k,h}}{\sum_j w_{j,q}a_{j,h}},\quad
-a_{k,h}=\begin{cases}0&g_h=1,\,k\in\{V1H,V2H\}\\1&\text{ngược lại}.\end{cases}
+\tilde{w}_{k,q,h}=
+\frac{w_{k,q}\,a_{k,h}}{\sum_j w_{j,q}a_{j,h}}
+$$
+
+$$
+a_{k,h}=
+\begin{cases}
+0 & g_h=1,\,k\in\lbrace \mathrm{V1H},\mathrm{V2H}\rbrace \\
+1 & \text{ngược lại}
+\end{cases}
 $$
 
 Nếu tổng bằng 0, cơ chế fallback kích hoạt member đầu. Với uniform 11 member, horizon không guard có trọng số $1/11$; horizon guard có $1/9$ cho mỗi member còn lại. Đây là guard theo ngày toàn horizon, không chỉ family được gắn cờ.

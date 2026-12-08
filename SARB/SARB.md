@@ -371,13 +371,13 @@ Quan trọng: `promo_raw` và `promo_ref` cùng tồn tại, `promo_flag`/`promo
 
 Đặc trưng uplift dựa trên chênh lệch trung bình log-sales giữa ngày có và không có khuyến mãi trong 112 ngày lịch sử. Với số quan sát $n_+$, $n_-$, đặt $n=\min(n_+,n_-)$:
 
-$$u=\operatorname{clip}\left((\bar z_+-\bar z_-)\frac{n}{n+14},-3,3\right).$$
+$$u=\mathrm{clip}\left((\bar z_+-\bar z_-)\frac{n}{n+14},-3,3\right).$$
 
 Hệ số co giảm tác động của chênh lệch có ít quan sát; `uplift_future` nhân uplift với cờ khuyến mãi ngày đích. Đây là đặc trưng liên hệ thống kê, không phải ước lượng causal uplift từ thí nghiệm ngẫu nhiên.
 
 ### Multi-resolution và đặc trưng phân cấp
 
-Các cửa sổ 7–365 ngày cung cấp mức gần, mức trung hạn, mức dài hạn, độ lệch chuẩn, tỷ lệ zero và lịch sử khuyến mãi. Ví dụ $m_w(o)=\operatorname{mean}_{t=o-w+1}^{o}z_t$ trên quan sát hữu hạn. Hai đặc trưng trend là $m_7-m_{28}$ và $m_{28}-m_{112}$. Ngoài lag theo origin, mô hình sử dụng lag cùng thứ với ngày đích. Thông tin family/store được tổng hợp từ trung bình log-sales và log của tổng doanh số gốc; hai đại lượng không được coi là tương đương.
+Các cửa sổ 7–365 ngày cung cấp mức gần, mức trung hạn, mức dài hạn, độ lệch chuẩn, tỷ lệ zero và lịch sử khuyến mãi. Ví dụ $m_w(o)=\mathrm{mean}_{t=o-w+1}^{o}z_t$ trên quan sát hữu hạn. Hai đặc trưng trend là $m_7-m_{28}$ và $m_{28}-m_{112}$. Ngoài lag theo origin, mô hình sử dụng lag cùng thứ với ngày đích. Thông tin family/store được tổng hợp từ trung bình log-sales và log của tổng doanh số gốc; hai đại lượng không được coi là tương đương.
 
 ### Seasonal Analogue Baseline
 
@@ -395,7 +395,7 @@ với $J$ chỉ giữ cặp có doanh số và trọng số hữu hạn. Nếu k
 
 Ngữ cảnh năm được xây dựng từ các mốc 364 và 728 ngày, tương ứng 52 và 104 tuần, cùng các offset $-14,-7,0,7,14$ ngày quanh ngày tương ứng. Điều chỉnh mức bằng chênh lệch mean28 hiện tại và mean28 tại origin lịch sử, clip phần điều chỉnh trong $[-2,2]$. Nếu thiếu dữ liệu năm, fallback về recent. Đặc trưng anniversary 365/366/730 ngày cũng được đưa vào $X$, nhưng baseline chỉ dùng annual adjusted 364 ngày.
 
-$$s=\operatorname{mean}(z_{t-364+u}:u\in\{-14,-7,0,7,14\})+\operatorname{clip}(m_{28}(o)-m_{28}(o-364),-2,2).$$
+$$s=\mathrm{mean}(z_{t-364+u}:u\in\{-14,-7,0,7,14\})+\mathrm{clip}(m_{28}(o)-m_{28}(o-364),-2,2).$$
 
 Áp dụng các fallback nêu trên trước khi tổng hợp:
 

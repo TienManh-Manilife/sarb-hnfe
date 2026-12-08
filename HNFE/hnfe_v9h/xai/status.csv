@@ -1,0 +1,7 @@
+stage,task,status,detail
+2017-06-12,ensemble_decomposition,ok,additivity and reconstruction passed
+2017-06-28,ensemble_decomposition,ok,additivity and reconstruction passed
+2017-07-14,ensemble_decomposition,ok,additivity and reconstruction passed
+2017-07-30,ensemble_decomposition,ok,additivity and reconstruction passed
+final,ensemble_decomposition,ok,additivity and reconstruction passed
+all,neural_feature_attribution,not_run,"Input artifacts contain predictions, not all member checkpoints; ensemble decomposition only, no feature-level SHAP claim."

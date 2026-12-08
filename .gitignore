@@ -11,4 +11,7 @@ ml.zip
 reports/
 task.txt
 *sarb_v7/
-*hnfe_v9h/
+*preprocessed/
+*predictions/
+*models/
+*metadata/

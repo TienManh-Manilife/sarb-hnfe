@@ -1,0 +1,24 @@
+table,check,count
+train,unparseable nonmissing date,0
+train,sales nonnumeric,0
+train,sales nonfinite (excluding NaN),0
+train,sales negative,0
+train,onpromotion nonnumeric,0
+train,onpromotion nonfinite (excluding NaN),0
+train,onpromotion negative,0
+test,unparseable nonmissing date,0
+test,onpromotion nonnumeric,0
+test,onpromotion nonfinite (excluding NaN),0
+test,onpromotion negative,0
+oil,unparseable nonmissing date,0
+oil,dcoilwtico nonnumeric,0
+oil,dcoilwtico nonfinite (excluding NaN),0
+oil,dcoilwtico negative,0
+holidays_events,unparseable nonmissing date,0
+transactions,unparseable nonmissing date,0
+transactions,transactions nonnumeric,0
+transactions,transactions nonfinite (excluding NaN),0
+transactions,transactions negative,0
+sample_submission,sales nonnumeric,0
+sample_submission,sales nonfinite (excluding NaN),0
+sample_submission,sales negative,0

@@ -1,0 +1,13 @@
+check,value
+train stores absent from stores.csv,0
+test stores absent from stores.csv,0
+test families absent from train,0
+train/test overlapping dates,0
+train/test overlapping IDs,0
+test start offset from train end (expected 1),1
+test distinct days (expected H),16
+train zero sales rows,939130
+train missing sales rows,0
+transactions stores absent from stores.csv,0
+test IDs absent from sample_submission,0
+sample_submission IDs absent from test,0

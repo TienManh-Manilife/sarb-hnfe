@@ -1,0 +1,8 @@
+table,missing_cells,duplicate_rows,duplicate_key_rows
+train,0,0,0.0
+test,0,0,0.0
+stores,0,0,0.0
+oil,43,0,0.0
+holidays_events,0,0,
+transactions,0,0,0.0
+sample_submission,0,0,0.0

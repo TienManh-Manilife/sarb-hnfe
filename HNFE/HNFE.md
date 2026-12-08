@@ -247,7 +247,7 @@ $$
 A_{t,f}=\mathbf{1}\left(c_{t,f}-\max_{u=t-365}^{t-1}c_{u,f}>3\right).
 $$
 
-Cửa sổ yêu cầu tối thiểu 60 ngày lịch sử. Gọi $P_t=\sum_{s,f}p_{t,s,f}$, $R_t=\operatorname{median}(P_{t-7},P_{t-14},\ldots,P_{t-56})$. Cờ toàn ngày được bật khi có ít nhất một family bị gắn cờ, $R_t>0$ và $P_t>1,45R_t$.
+Cửa sổ yêu cầu tối thiểu 60 ngày lịch sử. Gọi $P_t=\sum_{s,f}p_{t,s,f}$, $R_t=\mathrm{median}(P_{t-7},P_{t-14},\ldots,P_{t-56})$. Cờ toàn ngày được bật khi có ít nhất một family bị gắn cờ, $R_t>0$ và $P_t>1,45R_t$.
 
 - Với ngày bị gắn cờ toàn ngày, lấy median khuyến mãi gốc của các ngày $t-14,t-7,t+7,t+14$ nằm trong panel và không bị gắn cờ toàn ngày.
 - Với family bị gắn cờ ở ngày không bất thường toàn ngày, sử dụng giá trị đã hiệu chỉnh của family ở ngày $t-7$ nếu có.
@@ -366,11 +366,11 @@ Ba hướng thiết kế chính là:
 
 ### Mạng MLP, embedding và residual block
 
-MLP kết hợp các phép biến đổi affine với hàm kích hoạt SiLU, $\operatorname{SiLU}(x)=x\sigma(x)$. Embedding ánh xạ các ID phân loại sang vector liên tục học được. Các nhánh store dùng embedding store, family, series, thứ, tháng và loại cửa hàng; nhánh khác dùng metadata phù hợp. Residual block dạng $h'=h+g(h)$ cho phép mạng học điều chỉnh biểu diễn thay vì xây dựng lại toàn bộ thông tin ở mỗi khối. Dropout và weight decay điều chỉnh độ phức tạp, không bảo đảm loại bỏ mọi overfitting.
+MLP kết hợp các phép biến đổi affine với hàm kích hoạt SiLU, $\mathrm{SiLU}(x)=x\sigma(x)$. Embedding ánh xạ các ID phân loại sang vector liên tục học được. Các nhánh store dùng embedding store, family, series, thứ, tháng và loại cửa hàng; nhánh khác dùng metadata phù hợp. Residual block dạng $h'=h+g(h)$ cho phép mạng học điều chỉnh biểu diễn thay vì xây dựng lại toàn bộ thông tin ở mỗi khối. Dropout và weight decay điều chỉnh độ phức tạp, không bảo đảm loại bỏ mọi overfitting.
 
 ### Hurdle learning
 
-Với $I=\mathbf{1}(y>0)$, mô hình tách xác suất $p=\sigma(g)$ và độ lớn log nhu cầu dương $m=\operatorname{softplus}(u)$. Dự báo log kỳ vọng là $\widehat z=pm$. Đây là tổ hợp trên log-space; $\exp(pm)-1$ không đồng nhất với kỳ vọng doanh số gốc. Hurdle loss kết hợp lỗi dự báo tổng, phân loại sự xuất hiện và hồi quy mức dương.
+Với $I=\mathbf{1}(y>0)$, mô hình tách xác suất $p=\sigma(g)$ và độ lớn log nhu cầu dương $m=\mathrm{softplus}(u)$. Dự báo log kỳ vọng là $\widehat z=pm$. Đây là tổ hợp trên log-space; $\exp(pm)-1$ không đồng nhất với kỳ vọng doanh số gốc. Hurdle loss kết hợp lỗi dự báo tổng, phân loại sự xuất hiện và hồi quy mức dương.
 
 ### Factorized learning
 
@@ -448,7 +448,7 @@ $B$ là LayerNorm và MLP 48→72→48 với dropout 0,05; $v_f$ là head embedd
 
 Hai nhánh dùng 73 hoặc 83 kênh số, embedding family 16, series 6, store 12, thứ 6, tháng 4, loại 4. Context MLP chiếu ngữ cảnh store và 4 tín hiệu mỗi family thành 48 chiều. Local MLP kết hợp embedding và vector số, qua khối residual 48→80→48 (dropout 0,04). Một scalar traffic ẩn được suy ra từ context; đây là tín hiệu nội sinh được học, không phải số giao dịch quan sát từ dữ liệu ngoại sinh.
 
-Hai đầu ra gồm occurrence logit $g$ và độ lớn dương $m=\operatorname{softplus}(u)$; skip tuyến tính và family readout bổ sung vào hai đầu. Skip được khởi tạo sao cho kênh magnitude nhận đặc trưng đầu (mean28).
+Hai đầu ra gồm occurrence logit $g$ và độ lớn dương $m=\mathrm{softplus}(u)$; skip tuyến tính và family readout bổ sung vào hai đầu. Skip được khởi tạo sao cho kênh magnitude nhận đặc trưng đầu (mean28).
 
 $$\widehat z=\sigma(g)m.$$
 
@@ -461,7 +461,7 @@ L_{fit}=\frac{\sum_i v_i(\widehat z_i-z_i)^2}{\sum_i v_i},\quad
 L_{occ}=\frac{\sum_i v_i\,BCEWithLogits(g_i,I_i)}{\sum_i v_i},
 $$
 
-$$L_{pos}=\frac{\sum_i I_i(m_i-z_i)^2}{\max(1,\sum_i I_i)},\qquad L_{traffic}=\operatorname{mean}(T-T^*)^2.$$
+$$L_{pos}=\frac{\sum_i I_i(m_i-z_i)^2}{\max(1,\sum_i I_i)},\qquad L_{traffic}=\mathrm{mean}(T-T^*)^2.$$
 
 Các nhãn không hợp lệ trong tensor lịch sử được đặt 0, nên $I_i$ cũng bằng 0 ở các vị trí đó. Matched HurdleNet thay đổi feature construction, không thay đổi công thức loss. Nó có khả năng đối chiếu nhu cầu với lịch sử promotion cùng bin thay vì chỉ dùng mức trung bình chung.
 
@@ -481,7 +481,7 @@ $$\widehat z=\ell+w_{s,d,f}+w_{s,d}+T+F_{family}+F_{promo,lin}+F_{promo,MLP}.$$
 
 Penalty của mô hình gồm regularization độ thay đổi knot, độ lệch so với initialization, weekly effects, slope và loading:
 
-$$R_F=0,047\,\operatorname{mean}\sqrt{(\Delta L)^2+0,0025}+0,009\operatorname{MSE}(L,L_0)+0,08\operatorname{mean}(w^2)+0,075\operatorname{mean}(slope^2)+0,06\operatorname{mean}(W^2).$$
+$$R_F=0,047\,\mathrm{mean}\sqrt{(\Delta L)^2+0,0025}+0,009\mathrm{MSE}(L,L_0)+0,08\mathrm{mean}(w^2)+0,075\mathrm{mean}(slope^2)+0,06\mathrm{mean}(W^2).$$
 
 Objective là masked MSE cộng penalty. FactorData lấy mẫu store-day hợp lệ với trọng số $0,15+0,85\cdot2^{-age/110}$. Do đó dữ liệu gần được ưu tiên nhưng dữ liệu cũ vẫn có trọng số khác 0.
 
@@ -493,7 +493,7 @@ $$F_C=\ell_{t,s,f}+w_{s,d,f}+b_{s,f}p_{t,s,f}+g_C(h).$$
 
 Penalty làm trơn sai phân bậc nhất và bậc hai giữa knot liên tiếp, cùng regularization weekly effect và promotion slope. Với $c=0,16$:
 
-$$R_C=c\,(\operatorname{mean}((\Delta L)^2)+0,35\operatorname{mean}((\Delta^2 L)^2))+0,004\operatorname{mean}(w^2)+0,008\operatorname{mean}(b^2),$$
+$$R_C=c\,(\mathrm{mean}((\Delta L)^2)+0,35\mathrm{mean}((\Delta^2 L)^2))+0,004\mathrm{mean}(w^2)+0,008\mathrm{mean}(b^2),$$
 
 CalendarNet tạo $e=F_C-\ell$; residual lịch sử $r=z-e$ được tổng hợp theo cửa sổ thời gian. AdaptiveNet dùng vector 35 chiều, embedding family 10, series 5, store 8 và thứ 4; local và context MLP tạo hidden 48 chiều, sau đó residual block 48→64→48 và linear skip. Skip ban đầu nhận residual mean35 và calendar effect, nhưng hệ số được học lại.
 
@@ -508,14 +508,14 @@ Với một family, toàn bộ 54 store trở thành tập nút. Đầu vào m�
 Mạng dùng bốn attention head, mỗi head có query/key 6 chiều và value 12 chiều. Với bias cặp store $B^{(j)}$ học được:
 
 $$
-A^{(j)}=\operatorname{softmax}_{row}\left(\frac{Q^{(j)}(K^{(j)})^\top}{\sqrt6}+B^{(j)}\right),\qquad
+A^{(j)}=\mathrm{softmax}_{row}\left(\frac{Q^{(j)}(K^{(j)})^\top}{\sqrt6}+B^{(j)}\right),\qquad
 N^{(j)}=A^{(j)}V^{(j)}.
 $$
 
 Concatenate bốn head thành vector 48 chiều, kết hợp local hidden và clock vector thành đầu vào 136 chiều của hidden block 96→56 (LayerNorm, SiLU, dropout 0,06). Mạng có ba đầu ra: probability logit, magnitude và direct correction. Selector softmax học trọng số trên năm mức historical level và năm positive rate tham chiếu, cho prior $l,r$. Rate được clip trong [0,025; 0,975], magnitude prior là $l/\max(r,0,08)$.
 
 $$
-g=g_{net}+g_{lin}+\operatorname{logit}(r),\quad
+g=g_{net}+g_{lin}+\mathrm{logit}(r),\quad
 m=m_{net}+m_{lin}+\frac{l}{\max(r,0,08)},\quad
 \widehat z=\sigma(g)m+c_{direct}.
 $$

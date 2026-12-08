@@ -406,36 +406,7 @@ HNFE phối hợp sáu kiến trúc neural có vai trò bổ trợ, tái sử d�
 
 ## 5.1. Kiến trúc tổng thể
 
-```mermaid
-flowchart TD
-    A["Dữ liệu lịch sử + lịch + promotion + metadata"] --> B["Panel / seen / valid / promotion repair"]
-    B --> C["StoreFrame"]
-    B --> D["FactorData"]
-    B --> E["CalendarData"]
-    B --> F["FamilyFrame"]
-    C --> H["HurdleNet"]
-    C --> M["Matched HurdleNet"]
-    C --> S["StoreNet"]
-    D --> K["FactorNet"]
-    E --> L["CalendarNet"]
-    L --> R["Residuals"]
-    R --> AD["AdaptiveNet"]
-    F --> G["FamilyGraph"]
-    H --> V["Hợp nhất cùng loại theo seed"]
-    M --> V
-    S --> V
-    K --> V
-    AD --> V
-    G --> V
-    OLD["V7H / V8H cùng loại"] --> V
-    V --> EN["11-member ensemble"]
-    P["V1H–V5H độc lập"] --> EN
-    EN --> PG["Promotion Guard + chuẩn hóa"]
-    PG --> PP["Momentum + 365-day zero rule"]
-    PP --> OUT["Clip + expm1"]
-```
-
-_Hình 5.1. Kiến trúc HNFE._
+![Hình 5.1. Kiến trúc tổng thể HNFE](hnfe_v9h/analysis/architecture.png)
 
 Sáu nhánh tạo dự báo log kích thước $S\times H$. CalendarNet là mạng phụ của AdaptiveNet, không phải member dự báo độc lập trong ensemble. HurdleNet và Matched HurdleNet có cùng lớp mạng nhưng số kênh đầu vào khác nhau. Các phiên bản V7H/V8H được hợp nhất vào nhánh tương ứng; V1H–V5H là năm member riêng. Tổng cộng 11 member của HNFE.
 
